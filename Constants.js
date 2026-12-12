@@ -1,7 +1,24 @@
+const Colors = {
+  bg: "#1a1b26",
+  bgStorm: "#24283b",
+  fg: "#c0caf5",
+  fgDark: "#a9b1d6",
+  comment: "#565f89",
+  blue: "#7aa2f7",
+  cyan: "#7dcfff",
+  green: "#9ece6a",
+  magenta: "#bb9af7",
+  purple: "#9d7cd8",
+  orange: "#ff9e64",
+  yellow: "#e0af68",
+  red: "#f7768e",
+  teal: "#1abc9c",
+};
+
 const Font = {
   family: "Jetbrains Mono Nerd",
-  size: "10",
-  color: "#c0caf5",
+  size: 10,
+  color: Colors.fg,
 };
 
 const Clock = {
@@ -9,12 +26,12 @@ const Clock = {
 };
 
 const Widget = {
-  color: "#24283b",
+  color: Colors.bgStorm,
   radius: 5,
-  margin: {
-    left: 10,
-    right: 10,
-    up: 0,
-    down: 0,
-  },
+  margin: 5,
+};
+
+const Workspaces = {
+  radius: 10,
+  focusedMargin: 10,
 };

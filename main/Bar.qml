@@ -1,5 +1,6 @@
 import Quickshell
 import QtQuick
+import QtQuick.Layouts
 import "../components/"
 import "../widgets/"
 
@@ -14,11 +15,15 @@ PanelWindow {
 
     color: "transparent"
 
-    implicitHeight: middle.child.height
+    implicitHeight: middle.height
 
-    RoundedWidget {
+    RowLayout {
         id: middle
-        x: root.width / 2 - middle.child.width / 2
-        child: Clock {}
+
+        x: root.width / 2 - middle.width / 2
+        y: root.height / 2 - middle.height / 2
+
+        Workspace {}
+        Clock {}
     }
 }

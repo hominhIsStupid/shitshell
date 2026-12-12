@@ -2,20 +2,18 @@ import Quickshell.Widgets
 import QtQuick
 import "../Constants.js" as Const
 
-Item {
+Rectangle {
     id: root
-    default required property Item child
+    required property Item child
+    property real margin: Const.Widget.margin
 
-    Rectangle {
+    radius: Const.Widget.radius
+    color: Const.Widget.color
 
-        radius: Const.Widget.radius
-        color: Const.Widget.color
-
-        MarginWrapperManager {
-            leftMargin: Const.Widget.margin.left
-            rightMargin: Const.Widget.margin.right
-        }
-
-        children: [root.child]
+    MarginWrapperManager {
+        leftMargin: root.margin
+        rightMargin: root.margin
     }
+
+    children: [root.child]
 }
