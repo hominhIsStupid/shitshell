@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Layouts
 import "../components/"
 import "../widgets/"
+import "../Constants.js" as Const
 
 PanelWindow {
     id: root
@@ -15,7 +16,7 @@ PanelWindow {
 
     color: "transparent"
 
-    implicitHeight: middle.height
+    implicitHeight: Math.max(middle.height, Math.max(rightSide.height, leftSide.height))
 
     RowLayout {
         id: middle
@@ -23,7 +24,22 @@ PanelWindow {
         x: root.width / 2 - middle.width / 2
         y: root.height / 2 - middle.height / 2
 
-        Workspace {}
         Clock {}
+    }
+
+    RowLayout {
+        id: leftSide
+
+        x: root.width / 2 - middle.width / 2 - leftSide.width - Const.Bar.gap
+        y: root.height / 2 - leftSide.height / 2
+
+        Workspace {}
+    }
+
+    RowLayout {
+        id: rightSide
+
+        x: root.width / 2 - middle.width / 2 - rightSide.width - Const.Bar.gap
+        y: root.height / 2 - rightSide.height / 2
     }
 }

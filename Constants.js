@@ -21,6 +21,10 @@ const Font = {
   color: Colors.fg,
 };
 
+const Bar = {
+  gap: 5
+}
+
 const Clock = {
   format: "hh:mm:ss ddd, d MMM",
 };
