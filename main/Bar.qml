@@ -1,4 +1,5 @@
 import Quickshell
+import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
 import "../components/"
@@ -16,7 +17,7 @@ PanelWindow {
 
     color: "transparent"
 
-    implicitHeight: Math.max(middle.height, Math.max(rightSide.height, leftSide.height))
+    implicitHeight: Math.max(middle.height, Math.max(rightSide.height, leftSide.height)) + 2
 
     RowLayout {
         id: middle
@@ -39,7 +40,9 @@ PanelWindow {
     RowLayout {
         id: rightSide
 
-        x: root.width / 2 - middle.width / 2 - rightSide.width - Const.Bar.gap
+        x: root.width / 2 + middle.width / 2 + Const.Bar.gap
         y: root.height / 2 - rightSide.height / 2
+
+        System {}
     }
 }

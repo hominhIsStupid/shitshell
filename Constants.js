@@ -39,3 +39,40 @@ const Workspaces = {
   radius: 10,
   focusedMargin: 10,
 };
+
+const System = {
+  spacing: 5,
+  Battery: {
+    iconByPercentage: [
+      {
+        percent: 0.01,
+        icon: "󱃍"
+      },
+      {
+        percent: 0.1,
+        icon: "󰁺"
+      },
+      {
+        percent: 0.25,
+        icon: "󰁻"
+      },
+      {
+        percent: 0.5,
+        icon: "󰁾"
+      },
+      {
+        percent: 0.75,
+        icon: "󰁿"
+      },
+      {
+        percent: 0.95,
+        icon: "󰂂"
+      },
+      {
+        percent: 1,
+        icon: "󰁹"
+      }
+    ]
+  },
+  chargingIcon: "󰂄",
+}
