@@ -31,6 +31,21 @@ RoundedWidget {
             }
         }
 
-        
+        StyledText {
+            text: {
+                const wifi = Network.getConnectedWifiProps();
+                const signalStrength = Number(wifi?.signalStrength);
+                const networkC = Const.System.Network;
+
+                if (isNaN(signalStrength) || signalStrength <= 0) {
+                    return networkC.noInternetIcon;
+                }
+
+                for (const i of networkC.iconByStrength) {
+                    if (signalStrength <= i.strength)
+                        return i.icon;
+                }
+            }
+        }
     }
 }

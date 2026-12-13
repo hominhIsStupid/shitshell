@@ -22,8 +22,8 @@ const Font = {
 };
 
 const Bar = {
-  gap: 5
-}
+  gap: 5,
+};
 
 const Clock = {
   format: "hh:mm:ss ddd, d MMM",
@@ -41,38 +41,62 @@ const Workspaces = {
 };
 
 const System = {
-  spacing: 5,
+  spacing: 10,
   Battery: {
     iconByPercentage: [
       {
         percent: 0.01,
-        icon: "󱃍"
+        icon: "󱃍",
       },
       {
         percent: 0.1,
-        icon: "󰁺"
+        icon: "󰁺",
       },
       {
         percent: 0.25,
-        icon: "󰁻"
+        icon: "󰁻",
       },
       {
         percent: 0.5,
-        icon: "󰁾"
+        icon: "󰁾",
       },
       {
         percent: 0.75,
-        icon: "󰁿"
+        icon: "󰁿",
       },
       {
         percent: 0.95,
-        icon: "󰂂"
+        icon: "󰂂",
       },
       {
         percent: 1,
-        icon: "󰁹"
-      }
-    ]
+        icon: "󰁹",
+      },
+    ],
+    chargingIcon: "󰂄",
   },
-  chargingIcon: "󰂄",
-}
+  Network: {
+    iconByStrength: [
+      {
+        strength: 0.1,
+        icon: "󰤯",
+      },
+      {
+        strength: 0.4,
+        icon: "󰤟",
+      },
+      {
+        strength: 0.7,
+        icon: "󰤢",
+      },
+      {
+        strength: 1,
+        icon: "󰤨",
+      },
+    ],
+    noInternetIcon: "󰤫",
+    airplaneIcon: "󰀝",
+    cableIcon: "󰈁",
+    searchingIcon: "",
+  },
+};

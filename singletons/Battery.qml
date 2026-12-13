@@ -3,7 +3,6 @@ pragma Singleton
 import Quickshell
 import Quickshell.Services.UPower
 import QtQuick
-import "../Constants.js" as Const
 
 Singleton {
     id: root
