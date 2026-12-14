@@ -13,6 +13,8 @@ const Colors = {
   yellow: "#e0af68",
   red: "#f7768e",
   teal: "#1abc9c",
+
+  bgHover: "rgb(42, 43, 54)"
 };
 
 const Font = {
@@ -29,7 +31,18 @@ const Clock = {
   format: "hh:mm:ss ddd, d MMM",
 };
 
+const Popup = {
+  radius: 5,
+  margin: 5,
+};
+
 const Widget = {
+  color: Colors.bgStorm,
+  radius: 5,
+  margin: 5,
+};
+
+const Menu = {
   color: Colors.bgStorm,
   radius: 5,
   margin: 5,
@@ -100,3 +113,18 @@ const System = {
     searchingIcon: "",
   },
 };
+
+function formatTime(seconds) {
+  const hour = Math.floor(seconds / 3600);
+  const minute = Math.floor((seconds - hour * 3600) / 60);
+  const second = seconds - hour * 3600 - minute * 60;
+  let format = "";
+  if (hour) format += `${hour}h `;
+  if (minute) format += `${minute}m `;
+  return `${format}${second}s`;
+}
+
+function roundToDecimal(number, place = 3) {
+  const mult = 10 ** place;
+  return Math.round(number * mult) / mult;
+}

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import "../components/"
 import "../widgets/"
+import "../singletons/"
 import "../Constants.js" as Const
 
 PanelWindow {
@@ -44,5 +45,10 @@ PanelWindow {
         y: root.height / 2 - rightSide.height / 2
 
         System {}
+    }
+
+    Menu {
+        panel: root
+        child: MenuState.menuContent
     }
 }

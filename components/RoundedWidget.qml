@@ -9,11 +9,11 @@ Rectangle {
 
     radius: Const.Widget.radius
     color: Const.Widget.color
+    children: [root.child]
 
     MarginWrapperManager {
         leftMargin: root.margin
         rightMargin: root.margin
+        child: root.child
     }
-
-    children: [root.child]
 }

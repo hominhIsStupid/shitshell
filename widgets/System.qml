@@ -1,33 +1,57 @@
 import QtQuick
 import QtQuick.Layouts
 import "../singletons/"
+import "../menus/"
 import "../components/"
 import "../Constants.js" as Const
 
 RoundedWidget {
     id: root
 
+    Item {
+        visible: false
+
+        MenuBattery {
+            id: menuBattery
+        }
+    }
+
     child: RowLayout {
         spacing: Const.System.spacing
 
-        RowLayout {
-            spacing: 2
-            StyledText {
-                text: {
-                    const battery = Const.System.Battery;
+        Item {
+            implicitHeight: childrenRect.height
+            implicitWidth: childrenRect.width
 
-                    if (Battery.isCharging)
-                        return battery.chargingIcon;
+            RowLayout {
+                spacing: 2
 
-                    for (const i of battery.iconByPercentage) {
-                        if (Battery.percentage <= i.percent)
-                            return i.icon;
+                StyledText {
+                    text: {
+                        const battery = Const.System.Battery;
+
+                        if (Battery.isCharging)
+                            return battery.chargingIcon;
+
+                        for (const i of battery.iconByPercentage) {
+                            if (Battery.percentage <= i.percent)
+                                return i.icon;
+                        }
                     }
+                }
+
+                StyledText {
+                    text: `${Battery.percentage * 100}%`
                 }
             }
 
-            StyledText {
-                text: `${Battery.percentage * 100}%`
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                acceptedButtons: Qt.LeftButton
+                onClicked: {
+                    MenuState.toggleMenu(menuBattery)
+                }
             }
         }
 
