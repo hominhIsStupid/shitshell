@@ -39,26 +39,10 @@ Item {
                 text: "Power Profile:"
             }
 
-            Item {
-                implicitHeight: childrenRect.height
-                implicitWidth: childrenRect.width
-
-                RoundedWidget {
-                    color: ma.containsMouse ? Const.Colors.bgHover : Const.Colors.bg
-                    child: StyledText {
-                        text: Battery.currentProfile
-                    }
-                }
-
-                MouseArea {
-                    id: ma
-                    anchors.fill: parent
-                    cursorShape: Qt.PointingHandCursor
-                    acceptedButtons: Qt.LeftButton
-                    hoverEnabled: true
-                    onClicked: {
-                        Battery.cycleProfiles()
-                    }
+            Button {
+                text: Battery.currentProfile
+                onClick: function () {
+                    Battery.cycleProfiles();
                 }
             }
         }

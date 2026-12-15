@@ -14,6 +14,9 @@ RoundedWidget {
         MenuBattery {
             id: menuBattery
         }
+        MenuNetwork {
+            id: menuNetwork
+        }
     }
 
     child: RowLayout {
@@ -50,24 +53,38 @@ RoundedWidget {
                 cursorShape: Qt.PointingHandCursor
                 acceptedButtons: Qt.LeftButton
                 onClicked: {
-                    MenuState.toggleMenu(menuBattery)
+                    MenuState.toggleMenu(menuBattery);
                 }
             }
         }
 
-        StyledText {
-            text: {
-                const wifi = Network.getConnectedWifiProps();
-                const signalStrength = Number(wifi?.signalStrength);
-                const networkC = Const.System.Network;
+        Item {
+            implicitHeight: childrenRect.height
+            implicitWidth: childrenRect.width
 
-                if (isNaN(signalStrength) || signalStrength <= 0) {
-                    return networkC.noInternetIcon;
+            StyledText {
+                text: {
+                    const wifi = Network.connectedWifi;
+                    const signalStrength = Number(wifi?.signalStrength);
+                    const networkC = Const.System.Network;
+
+                    if (isNaN(signalStrength) || signalStrength <= 0) {
+                        return networkC.noInternetIcon;
+                    }
+
+                    for (const i of networkC.iconByStrength) {
+                        if (signalStrength <= i.strength)
+                            return i.icon;
+                    }
                 }
+            }
 
-                for (const i of networkC.iconByStrength) {
-                    if (signalStrength <= i.strength)
-                        return i.icon;
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                acceptedButtons: Qt.LeftButton
+                onClicked: {
+                    MenuState.toggleMenu(menuNetwork);
                 }
             }
         }

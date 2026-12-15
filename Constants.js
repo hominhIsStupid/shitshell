@@ -14,7 +14,8 @@ const Colors = {
   red: "#f7768e",
   teal: "#1abc9c",
 
-  bgHover: "rgb(42, 43, 54)"
+  bgHover: "#2a2b36",
+  bgStormHover: "#343847",
 };
 
 const Font = {
