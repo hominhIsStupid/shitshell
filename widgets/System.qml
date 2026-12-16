@@ -1,3 +1,4 @@
+import Quickshell
 import QtQuick
 import QtQuick.Layouts
 import "../singletons/"
@@ -64,9 +65,14 @@ RoundedWidget {
 
             StyledText {
                 text: {
+                    const networkC = Const.System.Network;
+
+                    if (!Network.wifiEnabled) {
+                        return networkC.wifiOffIcon;
+                    }
+
                     const wifi = Network.connectedWifi;
                     const signalStrength = Number(wifi?.signalStrength);
-                    const networkC = Const.System.Network;
 
                     if (isNaN(signalStrength) || signalStrength <= 0) {
                         return networkC.noInternetIcon;

@@ -15,8 +15,4 @@ Singleton {
             root.menuContent = menu;
         }
     }
-
-    onMenuContentChanged: {
-        // console.log(!!root.menuContent ? `${root.menuContent.width} x ${root.menuContent.height}` : "null");
-    }
 }

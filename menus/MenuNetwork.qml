@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import Quickshell
+import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Layouts
 import "../singletons/"
@@ -15,9 +16,26 @@ Item {
     property bool showFocusedDetail: false
 
     ColumnLayout {
+        RowLayout {
+            StyledText {
+                text: "Wifi:"
+            }
+
+            Button {
+                text: Network.wifiEnabled ? "On" : "Off"
+                onClick: function () {
+                    Network.toggleWifiEnable();
+                }
+            }
+        }
 
         ColumnLayout {
-            spacing: 0
+            visible: Network.wifiEnabled && Network.connectedWifi
+            spacing: 1
+
+            StyledText {
+                text: `Connected to: ${Network.connectedWifi?.name}`
+            }
 
             Button {
                 text: `${root.showDetail ? "Hide" : "Show"} Detail`
@@ -33,16 +51,39 @@ Item {
                     StyledText {
                         text: `Name: ${Network.connectedWifi?.name}`
                     }
+
                     StyledText {
                         text: `Strength: ${Network.connectedWifi?.signalStrength}`
+                    }
+
+                    StyledText {
+                        text: `Security: ${Network.getSecurityType(Network.connectedWifi?.security)}`
+                    }
+                }
+            }
+
+            RowLayout {
+                Button {
+                    text: "Disconnect"
+                    onClick: function () {
+                        Network.disconnect(Network.connectedWifi);
+                    }
+                }
+
+                Button {
+                    text: "Forget"
+                    onClick: function () {
+                        Network.forgetWifi(Network.connectedWifi);
                     }
                 }
             }
         }
 
         RowLayout {
+            visible: Network.wifiEnabled
+
             StyledText {
-                text: "Scanner"
+                text: "Wifi Scanner:"
             }
 
             Button {
@@ -54,7 +95,8 @@ Item {
         }
 
         ColumnLayout {
-            spacing: 10
+            visible: Network.wifiEnabled
+            spacing: 5
 
             StyledText {
                 text: "Avaiable Networks:"
@@ -66,8 +108,8 @@ Item {
                 delegate: Item {
                     id: repeaterRoot
                     required property var modelData
-                    property var props: Network.getWifiNetworkProps(repeaterRoot.modelData)
 
+                    visible: repeaterRoot.modelData != Network.connectedWifi
                     implicitHeight: childrenRect.height
                     implicitWidth: childrenRect.width
 
@@ -76,10 +118,10 @@ Item {
 
                         RowLayout {
                             Button {
-                                visible: repeaterRoot.modelData != Network.connectedWifi && repeaterRoot.modelData.name
+                                visible: repeaterRoot.modelData.name
                                 text: {
                                     const formatted = repeaterRoot.modelData.name;
-                                    const signalStrength = Number(repeaterRoot.props.signalStrength);
+                                    const signalStrength = Number(repeaterRoot.modelData.signalStrength);
                                     const networkC = Const.System.Network;
 
                                     if (isNaN(signalStrength) || signalStrength <= 0) {
@@ -103,10 +145,31 @@ Item {
 
                             Button {
                                 visible: root.showFocusedDetail && repeaterRoot.modelData == Network.focusedWifi
-                                text: "Connect"
+                                text: Network.connectingWifi ? "Connecting" : "Connect"
                                 onClick: function () {
-                                    Network.connectToKnownWifi(repeaterRoot.modelData);
+                                    if (!Network.connectingWifi)
+                                        Network.connectToWifi(repeaterRoot.modelData);
                                 }
+                            }
+
+                            Button {
+                                visible: root.showFocusedDetail && repeaterRoot.modelData == Network.focusedWifi
+                                text: "Forget"
+                                onClick: function () {
+                                    if (repeaterRoot.modelData.known)
+                                        Network.forgetWifi(repeaterRoot.modelData);
+                                }
+                            }
+                        }
+
+                        InputField {
+                            id: password
+                            fullWidth: true
+                            isPassword: true
+                            placeholderText: "Password"
+                            visible: Network.connectingRequirePassword && repeaterRoot.modelData == Network.focusedWifi
+                            onAccepted: {
+                                Network.connectWithPassword(repeaterRoot.modelData, password.content)
                             }
                         }
 
@@ -115,15 +178,15 @@ Item {
                             visible: root.showFocusedDetail && repeaterRoot.modelData == Network.focusedWifi
                             child: ColumnLayout {
                                 StyledText {
-                                    text: `Strength: ${repeaterRoot.props.signalStrength}`
+                                    text: `Strength: ${repeaterRoot.modelData.signalStrength}`
                                 }
 
                                 StyledText {
-                                    text: `Known: ${repeaterRoot.props.known}`
+                                    text: `Known: ${repeaterRoot.modelData.known}`
                                 }
 
                                 StyledText {
-                                    text: `Security: ${Network.getSecurityType(repeaterRoot.props.security)}`
+                                    text: `Security: ${Network.getSecurityType(repeaterRoot.modelData.security)}`
                                 }
                             }
                         }

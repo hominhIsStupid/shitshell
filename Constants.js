@@ -14,6 +14,8 @@ const Colors = {
   red: "#f7768e",
   teal: "#1abc9c",
 
+  border: "#14182b",
+
   bgHover: "#2a2b36",
   bgStormHover: "#343847",
 };
@@ -23,6 +25,15 @@ const Font = {
   size: 10,
   color: Colors.fg,
 };
+
+const InputField = {
+  bg: Colors.bgStorm,
+  textColor: Colors.fg,
+  placeholderColor: Colors.fgDark,
+  radius: 5,
+  borderWidth: 2,
+  borderColor: Colors.bg
+}
 
 const Bar = {
   gap: 5,
@@ -47,6 +58,8 @@ const Menu = {
   color: Colors.bgStorm,
   radius: 5,
   margin: 5,
+  borderColor: Colors.border,
+  borderWidth: 2,
 };
 
 const Workspaces = {
@@ -109,6 +122,7 @@ const System = {
       },
     ],
     noInternetIcon: "󰤫",
+    wifiOffIcon: "󰤮",
     airplaneIcon: "󰀝",
     cableIcon: "󰈁",
     searchingIcon: "",

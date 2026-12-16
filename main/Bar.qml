@@ -49,6 +49,6 @@ PanelWindow {
 
     Menu {
         panel: root
-        child: MenuState.menuContent
+        content: MenuState.menuContent
     }
 }

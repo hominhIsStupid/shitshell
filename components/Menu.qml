@@ -1,32 +1,55 @@
+pragma ComponentBehavior: Bound
 import Quickshell
 import Quickshell.Widgets
 import Quickshell.Hyprland
 import QtQuick
 import "../Constants.js" as Const
+import "../singletons/"
 
-PopupWindow {
+LazyLoader {
     id: root
-
     required property PanelWindow panel
-    required property Item child
+    required property Item content
 
-    anchor.window: panel
-    anchor.rect.x: panel.width / 2 - root.width / 2
-    anchor.rect.y: panel.height
-    visible: root.child
-    color: "transparent"
-    implicitWidth: rec.width || 500
-    implicitHeight: rec.height || 300
+    active: MenuState.menuContent
 
-    Rectangle {
-        id: rec
-        radius: Const.Menu.radius
-        color: Const.Menu.color
-        children: [root.child]
+    PopupWindow {
+        id: popup
 
-        MarginWrapperManager {
-            margin: Const.Menu.margin
-            child: root.child
+        anchor.window: root.panel
+        anchor.rect.x: root.panel.width / 2 - popup.width / 2
+        anchor.rect.y: root.panel.height
+        visible: root.content
+        color: "transparent"
+        implicitWidth: rec.width || 500
+        implicitHeight: rec.height || 300
+
+        HyprlandFocusGrab {
+            id: grab
+            active: root.content
+            windows: [popup]
+        }
+
+        Connections {
+            target: grab
+
+            function onCleared() {
+                MenuState.menuContent = null;
+            }
+        }
+
+        Rectangle {
+            id: rec
+            radius: Const.Menu.radius
+            color: Const.Menu.color
+            border.color: Const.Menu.borderColor
+            border.width: Const.Menu.borderWidth
+            children: [root.content]
+
+            MarginWrapperManager {
+                margin: Const.Menu.margin
+                child: root.content
+            }
         }
     }
 }
