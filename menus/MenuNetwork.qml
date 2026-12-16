@@ -145,9 +145,11 @@ Item {
 
                             Button {
                                 visible: root.showFocusedDetail && repeaterRoot.modelData == Network.focusedWifi
-                                text: Network.connectingWifi ? "Connecting" : "Connect"
+                                text: Network.connectingWifi ? "Cancel" : "Connect"
                                 onClick: function () {
-                                    if (!Network.connectingWifi)
+                                    if (Network.connectingWifi) {
+                                        Network.cancelConnection();
+                                    } else
                                         Network.connectToWifi(repeaterRoot.modelData);
                                 }
                             }
@@ -169,7 +171,7 @@ Item {
                             placeholderText: "Password"
                             visible: Network.connectingRequirePassword && repeaterRoot.modelData == Network.focusedWifi
                             onAccepted: {
-                                Network.connectWithPassword(repeaterRoot.modelData, password.content)
+                                Network.connectWithPassword(repeaterRoot.modelData, password.content);
                             }
                         }
 
@@ -177,6 +179,11 @@ Item {
                             color: Const.Colors.bg
                             visible: root.showFocusedDetail && repeaterRoot.modelData == Network.focusedWifi
                             child: ColumnLayout {
+                                StyledText {
+                                    visible: Network.connectingWifi && repeaterRoot.modelData == Network.focusedWifi
+                                    text: `State: ${Network.getState(repeaterRoot.modelData)}`
+                                }
+
                                 StyledText {
                                     text: `Strength: ${repeaterRoot.modelData.signalStrength}`
                                 }

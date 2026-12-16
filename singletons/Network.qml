@@ -49,7 +49,7 @@ Singleton {
     Connections {
         target: root.connectingWifi
 
-        function onConnectionFailed(reason) {
+        function onConnectionFailed(reason: string): void {
             console.log(ConnectionFailReason.toString(reason));
             if (reason === ConnectionFailReason.NoSecrets) {
                 root.connectingRequirePassword = true;
@@ -57,11 +57,11 @@ Singleton {
         }
     }
 
-    function toggleWifiEnable() {
+    function toggleWifiEnable(): void {
         Networking.wifiEnabled = !Networking.wifiEnabled;
     }
 
-    function toggleWifiScanner() {
+    function toggleWifiScanner(): void {
         root.wifiDevice.scannerEnabled = !root.wifiDevice.scannerEnabled;
     }
 
@@ -86,5 +86,19 @@ Singleton {
         if (root.connectingRequirePassword) {
             wifi.connectWithPsk(password);
         }
+    }
+
+    function cancelConnection(): void {
+        try {
+            root.connectingWifi.disconnect();
+        } catch (err) {
+            console.warn(err);
+        }
+        root.connectingWifi = null;
+        root.connectingRequirePassword = false;
+    }
+
+    function getState(wifi: WifiNetwork): string {
+        return ConnectionState.toString(wifi.state) ?? "Unknown";
     }
 }
