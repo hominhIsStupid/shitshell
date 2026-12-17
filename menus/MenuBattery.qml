@@ -41,7 +41,7 @@ Item {
 
             Button {
                 text: Battery.currentProfile
-                onClick: function () {
+                onLeftClicked: {
                     Battery.cycleProfiles();
                 }
             }

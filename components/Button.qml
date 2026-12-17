@@ -7,28 +7,37 @@ Item {
     implicitWidth: childrenRect.width
 
     property alias text: st.text
-    property var onClick: null
     property string color: Const.Colors.bg
     property string hoverColor: Const.Colors.bgHover
+    property alias padding: rw.margin
+    property alias radius: rw.radius
+    property Item content: StyledText {
+        id: st
+        text: "Button"
+    }
+
+    signal leftClicked(MouseEvent mouse)
+    signal rightClicked(MouseEvent mouse)
 
     RoundedWidget {
+        id: rw
         color: ma.containsMouse ? root.hoverColor : root.color
-        child: StyledText {
-            id: st
-            text: "Button"
-        }
+        margin: root.padding
+        child: root.content
     }
 
     MouseArea {
         id: ma
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
-        acceptedButtons: Qt.LeftButton
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
         hoverEnabled: true
-        onClicked: {
+        onClicked: mouse => {
             try {
-                if (root.onClick)
-                    root.onClick();
+                if (mouse.button === Qt.LeftButton)
+                    root.leftClicked(mouse);
+                else if (mouse.button === Qt.RightButton)
+                    root.rightClicked(mouse);
             } catch (error) {
                 console.warn(error);
             }

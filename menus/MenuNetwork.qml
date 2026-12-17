@@ -23,7 +23,7 @@ Item {
 
             Button {
                 text: Network.wifiEnabled ? "On" : "Off"
-                onClick: function () {
+                onLeftClicked: {
                     Network.toggleWifiEnable();
                 }
             }
@@ -39,7 +39,7 @@ Item {
 
             Button {
                 text: `${root.showDetail ? "Hide" : "Show"} Detail`
-                onClick: function () {
+                onLeftClicked: {
                     root.showDetail = !root.showDetail;
                 }
             }
@@ -65,14 +65,14 @@ Item {
             RowLayout {
                 Button {
                     text: "Disconnect"
-                    onClick: function () {
+                    onLeftClicked:{
                         Network.disconnect(Network.connectedWifi);
                     }
                 }
 
                 Button {
                     text: "Forget"
-                    onClick: function () {
+                    onLeftClicked: {
                         Network.forgetWifi(Network.connectedWifi);
                     }
                 }
@@ -88,14 +88,14 @@ Item {
 
             Button {
                 text: `${Network.scannerEnabled ? "On" : "Off"}`
-                onClick: function () {
+                onLeftClicked: {
                     Network.toggleWifiScanner();
                 }
             }
         }
 
         ColumnLayout {
-            visible: Network.wifiEnabled
+            visible: Network.wifiEnabled && Network.scannerEnabled
             spacing: 5
 
             StyledText {
@@ -133,7 +133,7 @@ Item {
                                             return i.icon + " " + formatted;
                                     }
                                 }
-                                onClick: function () {
+                                onLeftClicked: {
                                     if (Network.focusedWifi !== repeaterRoot.modelData) {
                                         Network.focusedWifi = repeaterRoot.modelData;
                                         root.showFocusedDetail = true;
@@ -146,7 +146,7 @@ Item {
                             Button {
                                 visible: root.showFocusedDetail && repeaterRoot.modelData == Network.focusedWifi
                                 text: Network.connectingWifi ? "Cancel" : "Connect"
-                                onClick: function () {
+                                onLeftClicked: {
                                     if (Network.connectingWifi) {
                                         Network.cancelConnection();
                                     } else
@@ -157,7 +157,7 @@ Item {
                             Button {
                                 visible: root.showFocusedDetail && repeaterRoot.modelData == Network.focusedWifi
                                 text: "Forget"
-                                onClick: function () {
+                                onLeftClicked: {
                                     if (repeaterRoot.modelData.known)
                                         Network.forgetWifi(repeaterRoot.modelData);
                                 }
