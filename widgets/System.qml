@@ -23,11 +23,10 @@ RoundedWidget {
     child: RowLayout {
         spacing: Const.System.spacing
 
-        Item {
-            implicitHeight: childrenRect.height
-            implicitWidth: childrenRect.width
-
-            RowLayout {
+        Button {
+            color: Const.Colors.bgStorm
+            hoverColor: Const.Colors.bgStormHover
+            content: RowLayout {
                 spacing: 2
 
                 StyledText {
@@ -49,50 +48,59 @@ RoundedWidget {
                 }
             }
 
-            MouseArea {
-                anchors.fill: parent
-                cursorShape: Qt.PointingHandCursor
-                acceptedButtons: Qt.LeftButton
-                onClicked: {
-                    MenuState.toggleMenu(menuBattery);
-                }
+            onLeftClicked: {
+                MenuState.toggleMenu(menuBattery);
             }
         }
 
-        Item {
-            implicitHeight: childrenRect.height
-            implicitWidth: childrenRect.width
+        Button {
+            color: Const.Colors.bgStorm
+            hoverColor: Const.Colors.bgStormHover
+            text: {
+                const networkC = Const.System.Network;
 
-            StyledText {
-                text: {
-                    const networkC = Const.System.Network;
+                if (!Network.wifiEnabled) {
+                    return networkC.wifiOffIcon;
+                }
 
-                    if (!Network.wifiEnabled) {
-                        return networkC.wifiOffIcon;
-                    }
+                const wifi = Network.connectedWifi;
+                const signalStrength = Number(wifi?.signalStrength);
 
-                    const wifi = Network.connectedWifi;
-                    const signalStrength = Number(wifi?.signalStrength);
+                if (isNaN(signalStrength) || signalStrength <= 0) {
+                    return networkC.noInternetIcon;
+                }
 
-                    if (isNaN(signalStrength) || signalStrength <= 0) {
-                        return networkC.noInternetIcon;
-                    }
-
-                    for (const i of networkC.iconByStrength) {
-                        if (signalStrength <= i.strength)
-                            return i.icon;
-                    }
+                for (const i of networkC.iconByStrength) {
+                    if (signalStrength <= i.strength)
+                        return i.icon;
                 }
             }
 
-            MouseArea {
-                anchors.fill: parent
-                cursorShape: Qt.PointingHandCursor
-                acceptedButtons: Qt.LeftButton
-                onClicked: {
-                    MenuState.toggleMenu(menuNetwork);
+            onLeftClicked: {
+                Network.toggleWifiEnable();
+            }
+
+            onRightClicked: {
+                MenuState.toggleMenu(menuNetwork);
+            }
+        }
+
+        Button {
+            color: Const.Colors.bgStorm
+            hoverColor: Const.Colors.bgStormHover
+            content: RowLayout {
+                StyledText {
+                    text: ""
+                }
+
+                StyledText {
+                    text: ""
                 }
             }
+
+            onLeftClicked: {}
+
+            onRightClicked: {}
         }
     }
 }
