@@ -32,8 +32,8 @@ const InputField = {
   placeholderColor: Colors.fgDark,
   radius: 5,
   borderWidth: 2,
-  borderColor: Colors.bg
-}
+  borderColor: Colors.bg,
+};
 
 const Bar = {
   gap: 5,
@@ -105,15 +105,15 @@ const System = {
   Network: {
     iconByStrength: [
       {
-        strength: 0.1,
+        strength: 0.25,
         icon: "󰤯",
       },
       {
-        strength: 0.4,
+        strength: 0.5,
         icon: "󰤟",
       },
       {
-        strength: 0.7,
+        strength: 0.75,
         icon: "󰤢",
       },
       {
@@ -126,6 +126,27 @@ const System = {
     airplaneIcon: "󰀝",
     cableIcon: "󰈁",
     searchingIcon: "",
+  },
+  Audio: {
+    iconByVolume: [
+      {
+        volume: 0.3,
+        icon: "󰕿",
+      },
+      {
+        volume: 0.65,
+        icon: "󰖀",
+      },
+      {
+        volume: 1.5,
+        icon: "󰕾",
+      },
+    ],
+    muteIcon: "󰝟",
+    offIcon: "󰖁",
+    volumeIncreasePerScrool: 0.05,
+    volumeScroolbarColor: Colors.blue,
+    extraScroolbarColor: Colors.yellow,
   },
 };
 
@@ -142,4 +163,39 @@ function formatTime(seconds) {
 function roundToDecimal(number, place = 3) {
   const mult = 10 ** place;
   return Math.round(number * mult) / mult;
+}
+
+function clamp(number, lower, upper) {
+  return Math.max(Math.min(number, upper), lower);
+}
+
+function wrapWord(text, length) {
+  // Idk how to force the word to wrap in qml but I like the "-" connecting long word
+  if (!Number.isInteger(length) || length < 2) return text;
+
+  const lines = [];
+  let line = "";
+
+  for (let word of String(text).split(" ")) {
+    while (word.length > length) {
+      if (line) {
+        lines.push(line);
+        line = "";
+      }
+      lines.push(word.slice(0, length - 1) + "-");
+      word = word.slice(length - 1);
+    }
+
+    if (!line) {
+      line = word;
+    } else if (line.length + 1 + word.length <= length) {
+      line += " " + word;
+    } else {
+      lines.push(line);
+      line = word;
+    }
+  }
+
+  if (line) lines.push(line);
+  return lines.join("\n");
 }

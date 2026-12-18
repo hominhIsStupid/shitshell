@@ -11,6 +11,7 @@ Item {
     property string hoverColor: Const.Colors.bgHover
     property alias padding: rw.margin
     property alias radius: rw.radius
+    property bool blockInteract: false
     property Item content: StyledText {
         id: st
         text: "Button"
@@ -18,6 +19,7 @@ Item {
 
     signal leftClicked(MouseEvent mouse)
     signal rightClicked(MouseEvent mouse)
+    signal wheel(WheelEvent wheel)
 
     RoundedWidget {
         id: rw
@@ -29,10 +31,12 @@ Item {
     MouseArea {
         id: ma
         anchors.fill: parent
-        cursorShape: Qt.PointingHandCursor
+        cursorShape: root.blockInteract ? Qt.ArrowCursor : Qt.PointingHandCursor
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         hoverEnabled: true
         onClicked: mouse => {
+            if (root.blockInteract)
+                return;
             try {
                 if (mouse.button === Qt.LeftButton)
                     root.leftClicked(mouse);
@@ -41,6 +45,11 @@ Item {
             } catch (error) {
                 console.warn(error);
             }
+        }
+        onWheel: wheel => {
+            if (root.blockInteract)
+                return;
+            root.wheel(wheel);
         }
     }
 }

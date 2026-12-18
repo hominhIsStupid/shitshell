@@ -18,6 +18,9 @@ RoundedWidget {
         MenuNetwork {
             id: menuNetwork
         }
+        MenuAudio {
+            id: menuAudio
+        }
     }
 
     child: RowLayout {
@@ -89,18 +92,44 @@ RoundedWidget {
             color: Const.Colors.bgStorm
             hoverColor: Const.Colors.bgStormHover
             content: RowLayout {
+                spacing: 2
+
                 StyledText {
-                    text: ""
+                    text: {
+                        const audioC = Const.System.Audio;
+
+                        if (!Audio.ready)
+                            return audioC.offIcon;
+
+                        if (Audio.sinkAudioMuted)
+                            return audioC.muteIcon;
+
+                        const volume = Number(Audio.sinkAudioVolume);
+
+                        for (const i of audioC.iconByVolume) {
+                            if (volume <= i.volume)
+                                return i.icon;
+                        }
+                    }
                 }
 
                 StyledText {
-                    text: ""
+                    text: `${Const.roundToDecimal(Audio.sinkAudioVolume * 100, 0)}%`
                 }
             }
 
-            onLeftClicked: {}
+            onWheel: wheel => {
+                const sign = wheel.angleDelta.y / Math.abs(wheel.angleDelta.y);
+                Audio.setVolume(Audio.sinkAudioVolume + Const.System.Audio.volumeIncreasePerScrool * sign);
+            }
 
-            onRightClicked: {}
+            onLeftClicked: {
+                Audio.toggleMute();
+            }
+
+            onRightClicked: {
+                MenuState.menuContent = menuAudio
+            }
         }
     }
 }
