@@ -61,12 +61,12 @@ RoundedWidget {
             hoverColor: Const.Colors.bgStormHover
             text: {
                 const networkC = Const.System.Network;
+                const wifi = Network.connectedWifi;
 
-                if (!Network.wifiEnabled) {
+                if (!Network.wifiEnabled || !wifi) {
                     return networkC.wifiOffIcon;
                 }
 
-                const wifi = Network.connectedWifi;
                 const signalStrength = Number(wifi?.signalStrength);
 
                 if (isNaN(signalStrength) || signalStrength <= 0) {
