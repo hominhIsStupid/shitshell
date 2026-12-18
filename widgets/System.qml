@@ -51,7 +51,7 @@ RoundedWidget {
                 }
             }
 
-            onLeftClicked: {
+            onRightClicked: {
                 MenuState.toggleMenu(menuBattery);
             }
         }

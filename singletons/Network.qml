@@ -13,7 +13,7 @@ Singleton {
 
     readonly property WifiDevice wifiDevice: root.networkingDevices.find(d => d.type === DeviceType.Wifi) || null
     readonly property bool scannerEnabled: !!root.wifiDevice?.scannerEnabled
-    readonly property list<WifiNetwork> wifiNetworks: root.wifiDevice?.networks.values
+    readonly property list<WifiNetwork> wifiNetworks: root.wifiDevice?.networks ? root.wifiDevice?.networks.values : null
     readonly property list<WifiNetwork> sortedWifiNetworks: {
         const wns = [];
         if (root.wifiNetworks) {
@@ -27,7 +27,7 @@ Singleton {
         return wns;
     }
 
-    readonly property WifiNetwork connectedWifi: root.wifiNetworks.find(n => n.connected) || null
+    readonly property WifiNetwork connectedWifi: Array.isArray(root.wifiNetworks) ? root.wifiNetworks.find(n => n.connected) : null
 
     property WifiNetwork focusedWifi: null
     property WifiNetwork connectingWifi: null
@@ -99,6 +99,9 @@ Singleton {
     }
 
     function getState(wifi: WifiNetwork): string {
-        return ConnectionState.toString(wifi.state) ?? "Unknown";
+        if (wifi?.state) {
+            return ConnectionState.toString(wifi.state);
+        } else
+            return "Unknown";
     }
 }

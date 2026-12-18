@@ -45,8 +45,4 @@ Singleton {
         root.volumeLimit = root.extraEnabled ? 1.5 : 1;
         root.setVolume(Math.max(Math.min(root.sinkAudioVolume, root.volumeLimit), 0));
     }
-
-    onDefaultAudioSinkChanged: {
-        console.log(root.defaultAudioSink.description);
-    }
 }

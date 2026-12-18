@@ -65,7 +65,7 @@ Item {
             RowLayout {
                 Button {
                     text: "Disconnect"
-                    onLeftClicked:{
+                    onLeftClicked: {
                         Network.disconnect(Network.connectedWifi);
                     }
                 }
@@ -118,10 +118,10 @@ Item {
 
                         RowLayout {
                             Button {
-                                visible: repeaterRoot.modelData.name
+                                visible: !!repeaterRoot.modelData?.name
                                 text: {
-                                    const formatted = repeaterRoot.modelData.name;
-                                    const signalStrength = Number(repeaterRoot.modelData.signalStrength);
+                                    const formatted = repeaterRoot.modelData?.name || "Unknown";
+                                    const signalStrength = Number(repeaterRoot.modelData?.signalStrength);
                                     const networkC = Const.System.Network;
 
                                     if (isNaN(signalStrength) || signalStrength <= 0) {
@@ -185,15 +185,21 @@ Item {
                                 }
 
                                 StyledText {
-                                    text: `Strength: ${repeaterRoot.modelData.signalStrength}`
+                                    text: `Strength: ${repeaterRoot.modelData?.signalStrength || 0}`
                                 }
 
                                 StyledText {
-                                    text: `Known: ${repeaterRoot.modelData.known}`
+                                    text: `Known: ${!!repeaterRoot.modelData?.known}`
                                 }
 
                                 StyledText {
-                                    text: `Security: ${Network.getSecurityType(repeaterRoot.modelData.security)}`
+                                    text: `Security: ${() => {
+                                        if (repeaterRoot.modelData?.security) {
+                                            return Network.getSecurityType(repeaterRoot.modelData?.security);
+                                        } else {
+                                            return "Unknown";
+                                        }
+                                    }}`
                                 }
                             }
                         }
