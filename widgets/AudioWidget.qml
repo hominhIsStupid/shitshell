@@ -1,0 +1,57 @@
+import Quickshell
+import QtQuick
+import QtQuick.Layouts
+import "../singletons/"
+import "../menus/"
+import "../components/"
+import "../Constants.js" as Const
+
+Button {
+    color: Const.Colors.bgStorm
+    hoverColor: Const.Colors.bgStormHover
+    content: RowLayout {
+        spacing: 2
+
+        StyledText {
+            text: {
+                const audioC = Const.System.Audio;
+
+                if (!Audio.ready)
+                    return audioC.offIcon;
+
+                if (Audio.sinkAudioMuted)
+                    return audioC.muteIcon;
+
+                const volume = Number(Audio.sinkAudioVolume);
+
+                for (const i of audioC.iconByVolume) {
+                    if (volume <= i.volume)
+                        return i.icon;
+                }
+            }
+        }
+
+        StyledText {
+            text: `${Const.roundToDecimal(Audio.sinkAudioVolume * 100, 0)}%`
+        }
+    }
+
+    onWheel: wheel => {
+        const sign = wheel.angleDelta.y / Math.abs(wheel.angleDelta.y);
+        Audio.setVolume(Audio.sinkAudioVolume + Const.System.Audio.volumeIncreasePerScrool * sign);
+    }
+
+    onLeftClicked: {
+        Audio.toggleMute();
+    }
+
+    LazyLoader {
+        id: menuAudio
+        loading: true
+        MenuAudio {}
+    }
+
+    onRightClicked: {
+        MenuState.toggleMenu(menuAudio.item);
+    }
+}

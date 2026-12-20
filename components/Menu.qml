@@ -11,7 +11,7 @@ LazyLoader {
     required property PanelWindow panel
     required property Item content
 
-    active: MenuState.menuContent
+    active: !!MenuState.menuContent
 
     PopupWindow {
         id: popup
