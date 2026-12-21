@@ -150,6 +150,11 @@ const System = {
   },
 };
 
+const Notification = {
+  widgetIcon: "󰂚",
+  badgeIcon: "󱅫",
+}
+
 function formatTime(seconds) {
   const hour = Math.floor(seconds / 3600);
   const minute = Math.floor((seconds - hour * 3600) / 60);

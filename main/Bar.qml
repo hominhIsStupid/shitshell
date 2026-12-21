@@ -45,6 +45,7 @@ PanelWindow {
         y: root.height / 2 - rightSide.height / 2
 
         System {}
+        NotificationWidget {}
     }
 
     Menu {

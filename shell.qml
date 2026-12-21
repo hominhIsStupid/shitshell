@@ -6,10 +6,17 @@ ShellRoot {
     Variants {
         model: Quickshell.screens
 
-        delegate: Bar {
+        delegate: Item {
+            id: d
             required property var modelData
 
-            screen: modelData
+            Bar {
+                screen: d.modelData
+            }
+
+            NotifyBar {
+                screen: d.modelData
+            }
         }
     }
 }
