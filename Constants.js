@@ -64,7 +64,7 @@ const Menu = {
 
 const Workspaces = {
   radius: 10,
-  focusedMargin: 10,
+  focusedMargin: 15,
 };
 
 const System = {

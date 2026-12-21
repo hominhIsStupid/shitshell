@@ -47,11 +47,11 @@ Button {
 
     LazyLoader {
         id: menuAudio
-        loading: true
         MenuAudio {}
     }
 
     onRightClicked: {
-        MenuState.toggleMenu(menuAudio.item);
+        menuAudio.active = true
+        MenuState.toggleMenu(menuAudio.item, Window.window);
     }
 }

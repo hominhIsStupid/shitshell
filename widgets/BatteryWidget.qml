@@ -33,11 +33,11 @@ Button {
 
     LazyLoader {
         id: menuBattery
-        loading: true
         MenuBattery {}
     }
 
     onRightClicked: {
-        MenuState.toggleMenu(menuBattery.item);
+        menuBattery.active = true
+        MenuState.toggleMenu(menuBattery.item, Window.window);
     }
 }

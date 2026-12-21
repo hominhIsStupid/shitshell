@@ -35,11 +35,11 @@ Button {
 
     LazyLoader {
         id: menuNetwork
-        loading: true
         MenuNetwork {}
     }
 
     onRightClicked: {
-        MenuState.toggleMenu(menuNetwork.item);
+        menuNetwork.active = true
+        MenuState.toggleMenu(menuNetwork.item, Window.window);
     }
 }

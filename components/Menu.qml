@@ -11,7 +11,7 @@ LazyLoader {
     required property PanelWindow panel
     required property Item content
 
-    active: !!MenuState.menuContent
+    active: MenuState.menuContent && MenuState.menuOwnerWindow === root.panel.contentItem.Window.window
 
     PopupWindow {
         id: popup
@@ -34,7 +34,7 @@ LazyLoader {
             target: grab
 
             function onCleared() {
-                MenuState.menuContent = null;
+                MenuState.cleared()
             }
         }
 
