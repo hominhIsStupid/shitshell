@@ -1,24 +1,19 @@
 pragma ComponentBehavior: Bound
 import Quickshell
 import Quickshell.Widgets
-// import Quickshell.Services.Notifications
 import QtQuick
 import QtQuick.Layouts
 import "../singletons/"
+import "../types/"
 import "../Constants.js" as Const
 
 LazyLoader {
     id: root
 
     required property PanelWindow panel
-    property var notify: NotificationCenter.lastestNotify
+    readonly property list<SavedNotify> notify: NotificationCenter.shownNotify
 
-    active: NotificationCenter.lastestNotify
-
-    Component.onCompleted: {
-        console.log(JSON.stringify(root.notify))
-        console.log(root.active)
-    }
+    active: NotificationCenter.shownNotify
 
     PopupWindow {
         anchor.window: root.panel
@@ -26,27 +21,57 @@ LazyLoader {
         anchor.rect.y: root.panel.height
         color: "transparent"
         visible: root.notify
-        implicitWidth: rw.width || 100
-        implicitHeight: rw.height || 40
+        implicitWidth: cl1.width || 1
+        implicitHeight: cl1.height || 1
 
-        RoundedWidget {
-            id: rw
-            border.width: 5
-            border.color: Const.Colors.bg
+        ColumnLayout {
+            id: cl1
 
-            child: ColumnLayout {
-                    StyledText {
-                        text: root.notify?.appName || ""
-                    }
+            Repeater {
+                model: root.notify
 
-                    StyledText {
-                        text: root.notify?.summary || ""
-                    }
+                delegate: RoundedWidget {
+                    id: dlg
+                    required property SavedNotify modelData
 
-                    StyledText {
-                        text: root.notify?.body || ""
+                    margin: 5
+                    verticalMargin: 5
+                    border.width: 2
+                    border.color: Const.Colors.bg
+
+                    child: ColumnLayout {
+                        id: notifyMain
+
+                        RowLayout {
+                            StyledText {
+                                id: appName
+                                text: dlg.modelData.appName
+                                font.bold: true
+                            }
+
+                            Button {
+                                id: del
+                                x: notifyMain.width - del.width
+                                margin: 5
+                                verticalMargin: 2
+                                text: "󰩺"
+
+                                onLeftClicked: {
+                                    NotificationCenter.dismissNotify(dlg.modelData.id);
+                                }
+                            }
+                        }
+
+                        StyledText {
+                            text: dlg.modelData.summary
+                        }
+
+                        StyledText {
+                            text: dlg.modelData.body
+                        }
                     }
                 }
+            }
         }
     }
 }

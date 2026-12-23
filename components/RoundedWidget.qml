@@ -6,6 +6,7 @@ Rectangle {
     id: root
     required property Item child
     property real margin: Const.Widget.margin
+    property real verticalMargin: 0
 
     radius: Const.Widget.radius
     color: Const.Widget.color
@@ -14,6 +15,8 @@ Rectangle {
     MarginWrapperManager {
         leftMargin: root.margin
         rightMargin: root.margin
+        topMargin: root.verticalMargin
+        bottomMargin: root.verticalMargin
         child: root.child
     }
 }

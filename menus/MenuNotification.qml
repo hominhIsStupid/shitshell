@@ -1,20 +1,28 @@
+pragma ComponentBehavior: Bound
 import Quickshell
 import QtQuick
 import QtQuick.Layouts
 import "../singletons/"
 import "../components/"
+import "../types/"
 import "../Constants.js" as Const
 
 Item {
     id: root
     readonly property var setting: Const.Notification
+    readonly property list<SavedNotify> savedNotify: NotificationCenter.savedNotify
 
-    implicitHeight: childrenRect.height
-    implicitWidth: childrenRect.width
+    implicitHeight: childrenRect.height || 1
+    implicitWidth: childrenRect.width || 1
 
     ColumnLayout {
+        StyledText {
+            visible: root.savedNotify.length <= 0
+            text: "No notification"
+        }
+
         Repeater {
-            model: [...NotificationCenter.savedNotify]
+            model: root.savedNotify
             delegate: RoundedWidget {
                 id: rpt
                 required property var modelData
@@ -22,8 +30,24 @@ Item {
                 color: Const.Colors.bg
 
                 child: ColumnLayout {
-                    StyledText {
-                        text: rpt.modelData.appName
+                    id: main
+
+                    RowLayout {
+                        StyledText {
+                            text: rpt.modelData.appName
+                        }
+
+                        Button {
+                            id: del
+                            x: main.width - del.width
+                            margin: 5
+                            verticalMargin: 2
+                            text: "󰩺"
+
+                            onLeftClicked: {
+                                NotificationCenter.removeNotify(rpt.modelData.id);
+                            }
+                        }
                     }
 
                     StyledText {

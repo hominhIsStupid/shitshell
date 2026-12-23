@@ -13,7 +13,7 @@ RoundedWidget {
                 id: root
                 required property var modelData
 
-                padding: root.modelData.focused ? Const.Workspaces.focusedMargin : Const.Widget.margin
+                margin: root.modelData.focused ? Const.Workspaces.focusedMargin : Const.Widget.margin
                 radius: Const.Workspaces.radius
                 color: {
                     const colors = [Const.Colors.blue, Const.Colors.green, Const.Colors.purple];

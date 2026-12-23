@@ -9,7 +9,8 @@ Item {
     property alias text: st.text
     property string color: Const.Colors.bg
     property string hoverColor: Const.Colors.bgHover
-    property alias padding: rw.margin
+    property alias margin: rw.margin
+    property alias verticalMargin: rw.verticalMargin
     property alias radius: rw.radius
     property bool blockInteract: false
     property Item content: StyledText {
@@ -24,7 +25,8 @@ Item {
     RoundedWidget {
         id: rw
         color: ma.containsMouse ? root.hoverColor : root.color
-        margin: root.padding
+        margin: 0
+        verticalMargin: 0
         child: root.content
     }
 
