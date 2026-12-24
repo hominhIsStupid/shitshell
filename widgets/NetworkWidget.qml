@@ -10,7 +10,7 @@ Button {
     color: Const.Colors.bgStorm
     hoverColor: Const.Colors.bgStormHover
     text: {
-        const networkC = Const.System.Network;
+        const networkC = Const.Network;
         const wifi = Network.connectedWifi;
 
         if (!Network.wifiEnabled || !wifi) {

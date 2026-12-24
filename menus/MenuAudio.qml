@@ -7,7 +7,7 @@ import "../Constants.js" as Const
 
 Item {
     id: root
-    readonly property var settings: Const.System.Audio
+    readonly property var settings: Const.Audio
 
     implicitHeight: childrenRect.height
     implicitWidth: childrenRect.width
@@ -86,7 +86,7 @@ Item {
 
                         onWheel: wheel => {
                             const sign = wheel.angleDelta.y / Math.abs(wheel.angleDelta.y);
-                            Audio.setVolume(Audio.sinkAudioVolume + Const.System.Audio.volumeIncreasePerScrool * sign);
+                            Audio.setVolume(Audio.sinkAudioVolume + Const.Audio.volumeIncreasePerScrool * sign);
                         }
                     }
                 }

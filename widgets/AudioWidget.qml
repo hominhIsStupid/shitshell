@@ -14,7 +14,7 @@ Button {
 
         StyledText {
             text: {
-                const audioC = Const.System.Audio;
+                const audioC = Const.Audio;
 
                 if (!Audio.ready)
                     return audioC.offIcon;
@@ -38,7 +38,7 @@ Button {
 
     onWheel: wheel => {
         const sign = wheel.angleDelta.y / Math.abs(wheel.angleDelta.y);
-        Audio.setVolume(Audio.sinkAudioVolume + Const.System.Audio.volumeIncreasePerScrool * sign);
+        Audio.setVolume(Audio.sinkAudioVolume + Const.Audio.volumeIncreasePerScrool * sign);
     }
 
     onLeftClicked: {

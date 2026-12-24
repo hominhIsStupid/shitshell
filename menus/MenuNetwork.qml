@@ -122,7 +122,7 @@ Item {
                                 text: {
                                     const formatted = repeaterRoot.modelData?.name || "Unknown";
                                     const signalStrength = Number(repeaterRoot.modelData?.signalStrength);
-                                    const networkC = Const.System.Network;
+                                    const networkC = Const.Network;
 
                                     if (isNaN(signalStrength) || signalStrength <= 0) {
                                         return networkC.noInternetIcon + " " + formatted;

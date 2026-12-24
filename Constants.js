@@ -67,93 +67,96 @@ const Workspaces = {
   focusedMargin: 15,
 };
 
+const Battery = {
+  iconByPercentage: [
+    {
+      percent: 0.01,
+      icon: "󱃍",
+    },
+    {
+      percent: 0.1,
+      icon: "󰁺",
+    },
+    {
+      percent: 0.25,
+      icon: "󰁻",
+    },
+    {
+      percent: 0.5,
+      icon: "󰁾",
+    },
+    {
+      percent: 0.75,
+      icon: "󰁿",
+    },
+    {
+      percent: 0.95,
+      icon: "󰂂",
+    },
+    {
+      percent: 1,
+      icon: "󰁹",
+    },
+  ],
+  chargingIcon: "󰂄",
+};
+
+const Network = {
+  iconByStrength: [
+    {
+      strength: 0.25,
+      icon: "󰤯",
+    },
+    {
+      strength: 0.5,
+      icon: "󰤟",
+    },
+    {
+      strength: 0.75,
+      icon: "󰤢",
+    },
+    {
+      strength: 1,
+      icon: "󰤨",
+    },
+  ],
+  noInternetIcon: "󰤫",
+  wifiOffIcon: "󰤮",
+  airplaneIcon: "󰀝",
+  cableIcon: "󰈁",
+  searchingIcon: "",
+};
+
+const Audio = {
+  iconByVolume: [
+    {
+      volume: 0.3,
+      icon: "󰕿",
+    },
+    {
+      volume: 0.65,
+      icon: "󰖀",
+    },
+    {
+      volume: 1.5,
+      icon: "󰕾",
+    },
+  ],
+  muteIcon: "󰝟",
+  offIcon: "󰖁",
+  volumeIncreasePerScrool: 0.05,
+  volumeScroolbarColor: Colors.blue,
+  extraScroolbarColor: Colors.yellow,
+};
+
 const System = {
   spacing: 10,
-  Battery: {
-    iconByPercentage: [
-      {
-        percent: 0.01,
-        icon: "󱃍",
-      },
-      {
-        percent: 0.1,
-        icon: "󰁺",
-      },
-      {
-        percent: 0.25,
-        icon: "󰁻",
-      },
-      {
-        percent: 0.5,
-        icon: "󰁾",
-      },
-      {
-        percent: 0.75,
-        icon: "󰁿",
-      },
-      {
-        percent: 0.95,
-        icon: "󰂂",
-      },
-      {
-        percent: 1,
-        icon: "󰁹",
-      },
-    ],
-    chargingIcon: "󰂄",
-  },
-  Network: {
-    iconByStrength: [
-      {
-        strength: 0.25,
-        icon: "󰤯",
-      },
-      {
-        strength: 0.5,
-        icon: "󰤟",
-      },
-      {
-        strength: 0.75,
-        icon: "󰤢",
-      },
-      {
-        strength: 1,
-        icon: "󰤨",
-      },
-    ],
-    noInternetIcon: "󰤫",
-    wifiOffIcon: "󰤮",
-    airplaneIcon: "󰀝",
-    cableIcon: "󰈁",
-    searchingIcon: "",
-  },
-  Audio: {
-    iconByVolume: [
-      {
-        volume: 0.3,
-        icon: "󰕿",
-      },
-      {
-        volume: 0.65,
-        icon: "󰖀",
-      },
-      {
-        volume: 1.5,
-        icon: "󰕾",
-      },
-    ],
-    muteIcon: "󰝟",
-    offIcon: "󰖁",
-    volumeIncreasePerScrool: 0.05,
-    volumeScroolbarColor: Colors.blue,
-    extraScroolbarColor: Colors.yellow,
-  },
 };
 
 const Notification = {
   widgetIcon: "󰂚",
   badgeIcon: "󱅫",
-}
+};
 
 function formatTime(seconds) {
   const hour = Math.floor(seconds / 3600);

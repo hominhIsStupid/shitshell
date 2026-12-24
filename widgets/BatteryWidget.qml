@@ -14,7 +14,7 @@ Button {
 
         StyledText {
             text: {
-                const battery = Const.System.Battery;
+                const battery = Const.Battery;
 
                 if (Battery.isCharging)
                     return battery.chargingIcon;
