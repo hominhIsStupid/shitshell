@@ -8,12 +8,12 @@ import "../Constants.js" as Const
 Button {
     id: root
 
-    readonly property var savedNotify: [...NotificationCenter.savedNotify]
+    readonly property var unreadNotify: [...NotificationCenter.unreadNotify]
     readonly property var setting: Const.Notification
 
     content: RoundedWidget {
         child: StyledText {
-            text: NotificationCenter.savedNotify.length > 0 ? root.setting.badgeIcon : root.setting.widgetIcon
+            text: NotificationCenter.unreadNotify.length > 0 ? root.setting.badgeIcon : root.setting.widgetIcon
         }
     }
 
@@ -24,6 +24,7 @@ Button {
 
     onRightClicked: {
         menuNotification.active = true
+        NotificationCenter.readAllNotify()
         MenuState.toggleMenu(menuNotification.item, Window.window)
     }
 }

@@ -6,9 +6,13 @@ QtObject {
     property string summary: ""
     property string appName: ""
     property bool dismissed: false
-    property int recieveTime: 0
+    property bool read: false
 
     function setDismissed(value: bool): void {
-        dismissed = Boolean(value)
+        dismissed = Boolean(value);
+    }
+
+    function setRead(value: bool): void {
+        read = Boolean(value);
     }
 }

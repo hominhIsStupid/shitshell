@@ -58,6 +58,7 @@ LazyLoader {
 
                                 onLeftClicked: {
                                     NotificationCenter.dismissNotify(dlg.modelData.id);
+                                    NotificationCenter.readNotify(dlg.modelData.id);
                                 }
                             }
                         }

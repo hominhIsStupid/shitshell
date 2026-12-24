@@ -11,7 +11,8 @@ Singleton {
     readonly property NotificationServer server: NotificationServer {}
     property list<SavedNotify> savedNotify: []
 
-    readonly property list<SavedNotify> shownNotify: [...root.savedNotify.filter(n => !n.dismissed)].sort((a, b) => a.recieveTime - b.recieveTime)
+    readonly property list<SavedNotify> shownNotify: root.savedNotify.filter(n => !n.dismissed)
+    readonly property list<SavedNotify> unreadNotify: root.savedNotify.filter(n => !n.read)
 
     Component {
         id: savedNotifyComponent
@@ -24,16 +25,32 @@ Singleton {
     }
 
     function dismissNotify(id: int): void {
-        const notify = root.savedNotify.find(n => n.id == id)
-        if (!notify) return;
-        notify.setDismissed(true)
+        const notify = root.savedNotify.find(n => n.id == id);
+        if (!notify)
+            return;
+        notify.setDismissed(true);
+    }
+
+    function readNotify(id: int): void {
+        const notify = root.savedNotify.find(n => n.id == id);
+        if (!notify)
+            return;
+        notify.setRead(true);
     }
 
     function removeNotify(id: int): void {
-        const target = root.savedNotify.findIndex(n => n.id == id)
-        const newSaved = [...root.savedNotify]
-        newSaved.splice(target, 1)
-        root.savedNotify = newSaved
+        const target = root.savedNotify.findIndex(n => n.id == id);
+        const newSaved = [...root.savedNotify];
+        newSaved.splice(target, 1);
+        root.savedNotify = newSaved;
+    }
+
+    function readAllNotify() {
+        for (const notify of root.savedNotify) {
+            if (!notify.read) {
+                notify.setRead(true);
+            }
+        }
     }
 
     Connections {
@@ -46,8 +63,10 @@ Singleton {
                 summary: notify.summary,
                 appName: notify.appName,
                 dismissed: false,
-                recieveTime: (new Date()).getTime()
+                read: false
             });
+
+            notify.dismiss()
 
             if (!newNotify) {
                 console.warn(`Failed to create notification`);
@@ -59,13 +78,13 @@ Singleton {
             const timer = timers.createObject(root, {
                 interval: 5000,
                 repeat: false,
-                running: true,
-            })
+                running: true
+            });
 
             timer.triggered.connect(() => {
-                root.dismissNotify(newNotify.id)
-                timer.destroy()
-            })
+                root.dismissNotify(newNotify.id);
+                timer.destroy();
+            });
         }
     }
 }
