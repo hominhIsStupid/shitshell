@@ -7,6 +7,7 @@ import "../components/"
 import "../Constants.js" as Const
 
 Button {
+    id: root
     color: Const.Colors.bgStorm
     hoverColor: Const.Colors.bgStormHover
     content: RowLayout {
@@ -51,7 +52,7 @@ Button {
     }
 
     onRightClicked: {
-        menuAudio.active = true
-        MenuState.toggleMenu(menuAudio.item, Window.window);
+        menuAudio.active = true;
+        MenuState.toggleMenu(menuAudio.item, Window.window, root);
     }
 }

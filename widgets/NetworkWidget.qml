@@ -7,6 +7,7 @@ import "../components/"
 import "../Constants.js" as Const
 
 Button {
+    id: root
     color: Const.Colors.bgStorm
     hoverColor: Const.Colors.bgStormHover
     text: {
@@ -39,7 +40,7 @@ Button {
     }
 
     onRightClicked: {
-        menuNetwork.active = true
-        MenuState.toggleMenu(menuNetwork.item, Window.window);
+        menuNetwork.active = true;
+        MenuState.toggleMenu(menuNetwork.item, Window.window, root);
     }
 }

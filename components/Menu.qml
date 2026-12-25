@@ -17,7 +17,15 @@ LazyLoader {
         id: popup
 
         anchor.window: root.panel
-        anchor.rect.x: root.panel.width / 2 - popup.width / 2
+        anchor.rect.x: {
+            if (MenuState.caller && MenuState.menuOwnerWindow) {
+                const pos = MenuState.caller.mapToItem(MenuState.menuOwnerWindow.contentItem, 0, 0);
+                if (!isNaN(pos.x) && isFinite(pos.x) && Number(pos.x) >= 0) {
+                    return pos.x - popup.width / 2;
+                }
+            }
+            return root.panel.width / 2 - popup.width / 2;
+        }
         anchor.rect.y: root.panel.height
         visible: root.content
         color: "transparent"
@@ -34,7 +42,7 @@ LazyLoader {
             target: grab
 
             function onCleared() {
-                MenuState.cleared()
+                MenuState.cleared();
             }
         }
 

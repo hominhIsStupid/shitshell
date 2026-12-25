@@ -23,8 +23,8 @@ Button {
     }
 
     onRightClicked: {
-        menuNotification.active = true
-        NotificationCenter.readAllNotify()
-        MenuState.toggleMenu(menuNotification.item, Window.window)
+        menuNotification.active = true;
+        NotificationCenter.readAllNotify();
+        MenuState.toggleMenu(menuNotification.item, Window.window, root);
     }
 }

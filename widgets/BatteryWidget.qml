@@ -7,6 +7,7 @@ import "../components/"
 import "../Constants.js" as Const
 
 Button {
+    id: root
     color: Const.Colors.bgStorm
     hoverColor: Const.Colors.bgStormHover
     content: RowLayout {
@@ -38,6 +39,6 @@ Button {
 
     onRightClicked: {
         menuBattery.active = true
-        MenuState.toggleMenu(menuBattery.item, Window.window);
+        MenuState.toggleMenu(menuBattery.item, Window.window, root);
     }
 }
