@@ -33,7 +33,7 @@ Button {
         }
 
         StyledText {
-            text: `${Const.roundToDecimal(Audio.sinkAudioVolume * 100, 0)}%`
+            text: `${Const.roundToDecimal(Audio.sinkAudioVolume * 100, 0)}%`.padEnd(4, " ")
         }
     }
 

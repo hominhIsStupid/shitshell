@@ -28,7 +28,7 @@ Button {
         }
 
         StyledText {
-            text: `${Battery.percentage * 100}%`
+            text: `${Battery.percentage * 100}%`.padEnd(4, " ")
         }
     }
 

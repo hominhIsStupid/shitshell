@@ -18,9 +18,11 @@ Button {
                 const networkC = Const.Network;
                 const wifi = Network.connectedWifi;
 
-                if (!Network.wifiEnabled || !wifi) {
+                if (!Network.wifiEnabled) {
                     return networkC.wifiOffIcon;
                 }
+
+                if (!wifi) return networkC.noInternetIcon
 
                 const signalStrength = Number(wifi?.signalStrength);
 
@@ -36,7 +38,11 @@ Button {
         }
 
         StyledText {
-            text: `${Network.connectedWifi.signalStrength * 100}%`
+            text: {
+                if (!Network.wifiEnabled) return "NaN "
+                const st = Const.roundToDecimal(Network.connectedWifi?.signalStrength, 3) || 0
+                return `${st * 100}%`.padEnd(4, " ")
+            }
         }
     }
 

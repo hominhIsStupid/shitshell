@@ -150,7 +150,7 @@ const Audio = {
 };
 
 const System = {
-  spacing: 10,
+  spacing: 2,
 };
 
 const Notification = {
