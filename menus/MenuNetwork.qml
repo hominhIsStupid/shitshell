@@ -116,46 +116,58 @@ Item {
                     ColumnLayout {
                         spacing: 1
 
+                        Button {
+                            visible: !!repeaterRoot.modelData?.name
+                            text: {
+                                const formatted = repeaterRoot.modelData?.name || "Unknown";
+                                const signalStrength = Number(repeaterRoot.modelData?.signalStrength);
+                                const networkC = Const.Network;
+
+                                if (isNaN(signalStrength) || signalStrength <= 0) {
+                                    return networkC.noInternetIcon + " " + formatted;
+                                }
+
+                                for (const i of networkC.iconByStrength) {
+                                    if (signalStrength <= i.strength)
+                                        return i.icon + " " + formatted;
+                                }
+                            }
+                            onLeftClicked: {
+                                if (Network.focusedWifi !== repeaterRoot.modelData) {
+                                    Network.focusedWifi = repeaterRoot.modelData;
+                                    root.showFocusedDetail = true;
+                                } else {
+                                    root.showFocusedDetail = !root.showFocusedDetail;
+                                }
+                            }
+                        }
+
                         RowLayout {
                             Button {
-                                visible: !!repeaterRoot.modelData?.name
+                                readonly property bool isConnecting: Network.getState(Network.connectingWifi) === "Connecting"
+                                visible: root.showFocusedDetail && repeaterRoot.modelData == Network.focusedWifi
                                 text: {
-                                    const formatted = repeaterRoot.modelData?.name || "Unknown";
-                                    const signalStrength = Number(repeaterRoot.modelData?.signalStrength);
-                                    const networkC = Const.Network;
+                                    if (isConnecting)
+                                        return "Cancel";
 
-                                    if (isNaN(signalStrength) || signalStrength <= 0) {
-                                        return networkC.noInternetIcon + " " + formatted;
-                                    }
+                                    if (Network.connectingRequirePassword)
+                                        return "Connect";
 
-                                    for (const i of networkC.iconByStrength) {
-                                        if (signalStrength <= i.strength)
-                                            return i.icon + " " + formatted;
-                                    }
+                                    return "Connect";
                                 }
                                 onLeftClicked: {
-                                    if (Network.focusedWifi !== repeaterRoot.modelData) {
-                                        Network.focusedWifi = repeaterRoot.modelData;
-                                        root.showFocusedDetail = true;
-                                    } else {
-                                        root.showFocusedDetail = !root.showFocusedDetail;
-                                    }
+                                    if (isConnecting)
+                                        return Network.cancelConnection();
+
+                                    if (Network.connectingRequirePassword)
+                                        return Network.connectWithPassword(repeaterRoot.modelData, password.content);
+
+                                    return Network.connectToWifi(repeaterRoot.modelData);
                                 }
                             }
 
                             Button {
-                                visible: root.showFocusedDetail && repeaterRoot.modelData == Network.focusedWifi
-                                text: Network.connectingWifi ? "Cancel" : "Connect"
-                                onLeftClicked: {
-                                    if (Network.connectingWifi) {
-                                        Network.cancelConnection();
-                                    } else
-                                        Network.connectToWifi(repeaterRoot.modelData);
-                                }
-                            }
-
-                            Button {
-                                visible: root.showFocusedDetail && repeaterRoot.modelData == Network.focusedWifi
+                                visible: root.showFocusedDetail && repeaterRoot.modelData.known && repeaterRoot.modelData == Network.focusedWifi
                                 text: "Forget"
                                 onLeftClicked: {
                                     if (repeaterRoot.modelData.known)
@@ -193,13 +205,15 @@ Item {
                                 }
 
                                 StyledText {
-                                    text: `Security: ${() => {
+                                    text: {
+                                        let format = "Security: ";
                                         if (repeaterRoot.modelData?.security) {
-                                            return Network.getSecurityType(repeaterRoot.modelData?.security);
+                                            format += Network.getSecurityType(repeaterRoot.modelData?.security);
                                         } else {
-                                            return "Unknown";
+                                            format += "Unknown";
                                         }
-                                    }}`
+                                        return format;
+                                    }
                                 }
                             }
                         }

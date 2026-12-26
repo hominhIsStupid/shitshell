@@ -12,5 +12,10 @@ Singleton {
         precision: SystemClock.Seconds
     }
 
-    readonly property string time: Qt.formatDateTime(clock.date, Const?.Clock?.format || "hh:mm:ss ddd, d MMM")
+    readonly property string time: {
+        const date = clock?.date;
+        if (!date) return "No time";
+        const format = Const?.Clock?.format || "hh:mm:ss ddd, d MMM";
+        return Qt.formatDateTime(date, format) || "Invalid format";
+    }
 }

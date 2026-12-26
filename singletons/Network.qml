@@ -34,12 +34,20 @@ Singleton {
             }
 
             wns.sort((a, b) => (b.signalStrength - a.signalStrength));
+
+            if (root.connectingWifi) {
+                wns.sort((a, b) => {
+                    if (a === root.connectingWifi)
+                        return -1;
+                    return 0;
+                });
+            }
         }
 
         return wns;
     }
 
-    readonly property WifiNetwork connectedWifi: root.wifiNetworks.length > 0 ? root.wifiNetworks.find(n => n.connected) : null
+    readonly property WifiNetwork connectedWifi: root.wifiNetworks.find(n => n.connected) || null
 
     property WifiNetwork focusedWifi: null
     property WifiNetwork connectingWifi: null
@@ -53,19 +61,6 @@ Singleton {
         if (root.connectingWifi === root.connectedWifi) {
             root.connectingWifi = null;
             root.connectingRequirePassword = false;
-        }
-    }
-
-    onConnectingWifiChanged: {}
-
-    Connections {
-        target: root.connectingWifi
-
-        function onConnectionFailed(reason: string): void {
-            console.log(ConnectionFailReason.toString(reason));
-            if (reason === ConnectionFailReason.NoSecrets) {
-                root.connectingRequirePassword = true;
-            }
         }
     }
 
@@ -91,7 +86,7 @@ Singleton {
 
     function connectToWifi(wifi: WifiNetwork): void {
         root.connectingWifi = wifi;
-        wifi.connect();
+        root.connectingWifi.connect();
     }
 
     function connectWithPassword(wifi: WifiNetwork, password: string): void {
@@ -115,5 +110,16 @@ Singleton {
             return ConnectionState.toString(wifi.state);
         } else
             return "Unknown";
+    }
+
+    Connections {
+        target: root.connectingWifi
+
+        function onConnectionFailed(reason: string): void {
+            console.log(ConnectionFailReason.toString(reason));
+            if (ConnectionFailReason.toString(reason) === ConnectionFailReason.toString(ConnectionFailReason.NoSecrets)) {
+                root.connectingRequirePassword = true;
+            }
+        }
     }
 }
