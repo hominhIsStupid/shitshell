@@ -16,6 +16,8 @@ Item {
     property bool showFocusedDetail: false
 
     ColumnLayout {
+        spacing: 6
+
         RowLayout {
             StyledText {
                 text: "Wifi:"
@@ -23,8 +25,27 @@ Item {
 
             Button {
                 text: Network.wifiEnabled ? "On" : "Off"
+                margin: 5
+                verticalMargin: 2
                 onLeftClicked: {
                     Network.toggleWifiEnable();
+                }
+            }
+        }
+
+        RowLayout {
+            visible: Network.wifiEnabled
+
+            StyledText {
+                text: "Wifi Scanner:"
+            }
+
+            Button {
+                text: `${Network.scannerEnabled ? "On" : "Off"}`
+                margin: 5
+                verticalMargin: 2
+                onLeftClicked: {
+                    Network.toggleWifiScanner();
                 }
             }
         }
@@ -34,18 +55,30 @@ Item {
             spacing: 1
 
             StyledText {
-                text: `Connected to: ${Network.connectedWifi?.name}`
+                text: "Current Network: "
             }
 
-            Button {
-                text: `${root.showDetail ? "Hide" : "Show"} Detail`
-                onLeftClicked: {
-                    root.showDetail = !root.showDetail;
+            RowLayout {
+                Button {
+                    text: "Disconnect"
+                    margin: 5
+                    verticalMargin: 2
+                    onLeftClicked: {
+                        Network.disconnect(Network.connectedWifi);
+                    }
+                }
+
+                Button {
+                    text: "Forget"
+                    margin: 5
+                    verticalMargin: 2
+                    onLeftClicked: {
+                        Network.forgetWifi(Network.connectedWifi);
+                    }
                 }
             }
 
             RoundedWidget {
-                visible: root.showDetail
                 color: Const.Colors.bg
                 child: ColumnLayout {
                     StyledText {
@@ -61,45 +94,72 @@ Item {
                     }
                 }
             }
-
-            RowLayout {
-                Button {
-                    text: "Disconnect"
-                    onLeftClicked: {
-                        Network.disconnect(Network.connectedWifi);
-                    }
-                }
-
-                Button {
-                    text: "Forget"
-                    onLeftClicked: {
-                        Network.forgetWifi(Network.connectedWifi);
-                    }
-                }
-            }
         }
 
-        RowLayout {
-            visible: Network.wifiEnabled
+        ColumnLayout {
+            id: cl
+            spacing: 1
+            visible: Network.connectingWifi
+
+            property bool connectAttempted: false
 
             StyledText {
-                text: "Wifi Scanner:"
+                text: "Connection Attempt: "
+            }
+
+            StyledText {
+                visible: cl.connectAttempted
+                text: "Wrong Password"
+                color: Const.Colors.red
             }
 
             Button {
-                text: `${Network.scannerEnabled ? "On" : "Off"}`
+                visible: Network.connectingRequirePassword
+                text: Network.isConnecting ? "Connecting" : "Connect"
+                blockInteract: Network.isConnecting
+
                 onLeftClicked: {
-                    Network.toggleWifiScanner();
+                    cl.connectAttempted = true;
+                    Network.connectWithPassword(Network.connectingWifi, password.text);
+                }
+            }
+
+            InputField {
+                id: password
+                visible: Network.connectingRequirePassword
+                implicitWidth: 200
+                isPassword: true
+                placeholderText: "Password"
+                onAccepted: content => {
+                    cl.connectAttempted = true;
+                    Network.connectWithPassword(Network.connectingWifi, content);
+                }
+            }
+
+            RoundedWidget {
+                color: Const.Colors.bg
+                child: ColumnLayout {
+                    StyledText {
+                        text: `Name: ${Network.connectingWifi?.name}`
+                    }
+
+                    StyledText {
+                        text: `Strength: ${Network.connectingWifi?.signalStrength}`
+                    }
+
+                    StyledText {
+                        text: `Security: ${Network.getSecurityType(Network.connectingWifi?.security)}`
+                    }
                 }
             }
         }
 
         ColumnLayout {
             visible: Network.wifiEnabled && Network.scannerEnabled
-            spacing: 5
+            spacing: 3
 
             StyledText {
-                text: "Avaiable Networks:"
+                text: "Avaiable Networks: "
             }
 
             Repeater {
@@ -109,15 +169,16 @@ Item {
                     id: repeaterRoot
                     required property var modelData
 
-                    visible: repeaterRoot.modelData != Network.connectedWifi
                     implicitHeight: childrenRect.height
                     implicitWidth: childrenRect.width
 
                     ColumnLayout {
-                        spacing: 1
+                        spacing: 2
 
                         Button {
                             visible: !!repeaterRoot.modelData?.name
+                            margin: 5
+                            verticalMargin: 2
                             text: {
                                 const formatted = repeaterRoot.modelData?.name || "Unknown";
                                 const signalStrength = Number(repeaterRoot.modelData?.signalStrength);
@@ -132,7 +193,12 @@ Item {
                                         return i.icon + " " + formatted;
                                 }
                             }
+
                             onLeftClicked: {
+                                Network.connectToWifi(repeaterRoot.modelData);
+                            }
+
+                            onRightClicked: {
                                 if (Network.focusedWifi !== repeaterRoot.modelData) {
                                     Network.focusedWifi = repeaterRoot.modelData;
                                     root.showFocusedDetail = true;
@@ -142,77 +208,64 @@ Item {
                             }
                         }
 
-                        RowLayout {
-                            Button {
-                                readonly property bool isConnecting: Network.getState(Network.connectingWifi) === "Connecting"
-                                visible: root.showFocusedDetail && repeaterRoot.modelData == Network.focusedWifi
-                                text: {
-                                    if (isConnecting)
-                                        return "Cancel";
+                        ColumnLayout {
+                            spacing: 2
+                            visible: repeaterRoot.modelData == Network.focusedWifi
 
-                                    if (Network.connectingRequirePassword)
-                                        return "Connect";
-
-                                    return "Connect";
-                                }
-                                onLeftClicked: {
-                                    if (isConnecting)
-                                        return Network.cancelConnection();
-
-                                    if (Network.connectingRequirePassword)
-                                        return Network.connectWithPassword(repeaterRoot.modelData, password.content);
-
-                                    return Network.connectToWifi(repeaterRoot.modelData);
-                                }
-                            }
-
-                            Button {
-                                visible: root.showFocusedDetail && repeaterRoot.modelData.known && repeaterRoot.modelData == Network.focusedWifi
-                                text: "Forget"
-                                onLeftClicked: {
-                                    if (repeaterRoot.modelData.known)
-                                        Network.forgetWifi(repeaterRoot.modelData);
-                                }
-                            }
-                        }
-
-                        InputField {
-                            id: password
-                            fullWidth: true
-                            isPassword: true
-                            placeholderText: "Password"
-                            visible: Network.connectingRequirePassword && repeaterRoot.modelData == Network.focusedWifi
-                            onAccepted: {
-                                Network.connectWithPassword(repeaterRoot.modelData, password.content);
-                            }
-                        }
-
-                        RoundedWidget {
-                            color: Const.Colors.bg
-                            visible: root.showFocusedDetail && repeaterRoot.modelData == Network.focusedWifi
-                            child: ColumnLayout {
-                                StyledText {
-                                    visible: Network.connectingWifi && repeaterRoot.modelData == Network.focusedWifi
-                                    text: `State: ${Network.getState(repeaterRoot.modelData)}`
-                                }
-
-                                StyledText {
-                                    text: `Strength: ${repeaterRoot.modelData?.signalStrength || 0}`
-                                }
-
-                                StyledText {
-                                    text: `Known: ${!!repeaterRoot.modelData?.known}`
-                                }
-
-                                StyledText {
+                            RowLayout {
+                                Button {
+                                    readonly property bool isConnecting: Network.getState(Network.connectingWifi) === "Connecting"
+                                    visible: root.showFocusedDetail
+                                    margin: 5
+                                    verticalMargin: 2
                                     text: {
-                                        let format = "Security: ";
-                                        if (repeaterRoot.modelData?.security) {
-                                            format += Network.getSecurityType(repeaterRoot.modelData?.security);
-                                        } else {
-                                            format += "Unknown";
+                                        if (isConnecting)
+                                            return "Cancel";
+
+                                        return "Connect";
+                                    }
+                                    onLeftClicked: {
+                                        if (isConnecting)
+                                            return Network.cancelConnection();
+
+                                        return Network.connectToWifi(repeaterRoot.modelData);
+                                    }
+                                }
+
+                                Button {
+                                    visible: root.showFocusedDetail && repeaterRoot.modelData.known
+                                    margin: 5
+                                    verticalMargin: 2
+                                    text: "Forget"
+                                    onLeftClicked: {
+                                        if (repeaterRoot.modelData.known)
+                                            Network.forgetWifi(repeaterRoot.modelData);
+                                    }
+                                }
+                            }
+
+                            RoundedWidget {
+                                color: Const.Colors.bg
+                                visible: root.showFocusedDetail
+                                child: ColumnLayout {
+                                    StyledText {
+                                        text: `Strength: ${repeaterRoot.modelData?.signalStrength || 0}`
+                                    }
+
+                                    StyledText {
+                                        text: `Known: ${!!repeaterRoot.modelData?.known}`
+                                    }
+
+                                    StyledText {
+                                        text: {
+                                            let format = "Security: ";
+                                            if (repeaterRoot.modelData?.security) {
+                                                format += Network.getSecurityType(repeaterRoot.modelData?.security);
+                                            } else {
+                                                format += "Unknown";
+                                            }
+                                            return format;
                                         }
-                                        return format;
                                     }
                                 }
                             }

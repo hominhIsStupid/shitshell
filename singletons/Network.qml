@@ -25,23 +25,18 @@ Singleton {
 
         return nets;
     }
+
     readonly property list<WifiNetwork> sortedWifiNetworks: {
         const wns = [];
         if (root.wifiNetworks) {
             for (const wn of root.wifiNetworks) {
                 if (wn)
-                    wns.push(wn);
+                    if (wn !== root.connectedWifi)
+                        if (wn !== root.connectingWifi)
+                            wns.push(wn);
             }
 
             wns.sort((a, b) => (b.signalStrength - a.signalStrength));
-
-            if (root.connectingWifi) {
-                wns.sort((a, b) => {
-                    if (a === root.connectingWifi)
-                        return -1;
-                    return 0;
-                });
-            }
         }
 
         return wns;
@@ -52,6 +47,7 @@ Singleton {
     property WifiNetwork focusedWifi: null
     property WifiNetwork connectingWifi: null
     property bool connectingRequirePassword: false
+    property bool isConnecting: root.connectingWifi?.state === ConnectionState.Connecting
 
     Component.onCompleted: {
         Networking.checkConnectivity();
@@ -85,11 +81,15 @@ Singleton {
     }
 
     function connectToWifi(wifi: WifiNetwork): void {
+        if (root.isConnecting)
+            return;
         root.connectingWifi = wifi;
         root.connectingWifi.connect();
     }
 
     function connectWithPassword(wifi: WifiNetwork, password: string): void {
+        if (root.isConnecting)
+            return;
         if (root.connectingRequirePassword) {
             wifi.connectWithPsk(password);
         }

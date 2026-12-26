@@ -5,14 +5,12 @@ import "../Constants.js" as Const
 Item {
     id: root
     implicitHeight: childrenRect.height
-    implicitWidth: root.fullWidth ? parent.width : childrenRect.width
+    implicitWidth: childrenRect.width
 
     property alias placeholderText: tf.placeholderText
     property bool isPassword: false
-    property bool fullWidth: false
-    // Litterially have no idea how to make signal return value
-    property alias content: tf.text
-    signal accepted
+    property alias text: tf.text
+    signal accepted(content: string)
 
     TextField {
         id: tf
@@ -25,7 +23,7 @@ Item {
         passwordCharacter: "*"
 
         onAccepted: {
-            root.accepted();
+            root.accepted(tf.text);
         }
 
         background: Rectangle {
