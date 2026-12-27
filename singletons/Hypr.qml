@@ -7,17 +7,16 @@ import QtQuick
 Singleton {
     id: root
 
-    property var hyprlandWorkspaces: Hyprland.workspaces.values
+    readonly property list<HyprlandWorkspace> hyprlandWorkspaces: Hyprland.workspaces.values
     default property var workspaces: []
 
     function getWorkspaces(): void {
-        const hyprWorkspaces = [...root.hyprlandWorkspaces];
         let wss = [];
 
-        if (!hyprWorkspaces)
+        if (!root.hyprlandWorkspaces)
             return;
 
-        for (const ws of hyprWorkspaces) {
+        for (const ws of root.hyprlandWorkspaces) {
             wss.push({
                 id: ws?.id,
                 focused: ws?.focused,
@@ -46,5 +45,9 @@ Singleton {
 
             root.getWorkspaces();
         }
+    }
+
+    onHyprlandWorkspacesChanged: {
+        root.getWorkspaces();
     }
 }

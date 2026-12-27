@@ -1,23 +1,37 @@
 const Colors = {
   bg: "#1a1b26",
+  bgHover: "#2a2b36",
+
   bgStorm: "#24283b",
+  bgStormHover: "#343847",
+  
   fg: "#c0caf5",
   fgDark: "#a9b1d6",
+  
   comment: "#565f89",
+  
   blue: "#7aa2f7",
+  blueHover: "#8ab2ff",
+  
   cyan: "#7dcfff",
+  
   green: "#9ece6a",
+  greenHover: "#aede7a",
+  
   magenta: "#bb9af7",
+  
   purple: "#9d7cd8",
+  purpleHover: "#ad8ce8",
+  
   orange: "#ff9e64",
+  
   yellow: "#e0af68",
+  
   red: "#f7768e",
+  
   teal: "#1abc9c",
 
   border: "#14182b",
-
-  bgHover: "#2a2b36",
-  bgStormHover: "#343847",
 };
 
 const Font = {
