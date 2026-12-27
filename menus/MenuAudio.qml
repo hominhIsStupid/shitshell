@@ -20,7 +20,7 @@ Item {
                 implicitWidth: 32
 
                 StyledText {
-                    text: `${Const.roundToDecimal(Audio.sinkAudioVolume * 100, 0)}%`
+                    text: `${Const.getPercent(Audio.sinkAudioVolume)}%`
                 }
             }
 
@@ -102,6 +102,8 @@ Item {
 
             Button {
                 text: Audio.extraEnabled ? "On" : "Off"
+                margin: 5
+                verticalMargin: 2
                 onLeftClicked: {
                     Audio.toggleExtra();
                 }
@@ -123,6 +125,8 @@ Item {
                     required property var modelData
                     readonly property bool isDefault: repeater.modelData === Audio.defaultAudioSink
 
+                    margin: 5
+                    verticalMargin: 2
                     hoverColor: repeater.isDefault ? Const.Colors.bg : Const.Colors.bgHover
                     blockInteract: repeater.isDefault
 

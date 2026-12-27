@@ -168,9 +168,10 @@ function formatTime(seconds) {
   return `${format}${second}s`;
 }
 
-function roundToDecimal(number, place = 3) {
-  const mult = 10 ** place;
-  return Math.round(number * mult) / mult;
+function getPercent(number) {
+  const n = Number(number);
+  if (!Number.isFinite(n) || Number.isNaN(number)) return n;
+  return Number.parseInt(n.toFixed(2) * 100);
 }
 
 function clamp(number, lower, upper) {

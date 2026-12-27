@@ -22,11 +22,12 @@ Button {
                     return networkC.wifiOffIcon;
                 }
 
-                if (!wifi) return networkC.noInternetIcon
+                if (!wifi)
+                    return networkC.noInternetIcon;
 
                 const signalStrength = Number(wifi?.signalStrength);
 
-                if (isNaN(signalStrength) || signalStrength <= 0) {
+                if (Number.isNaN(signalStrength) || !Number.isFinite(signalStrength) || signalStrength <= 0) {
                     return networkC.noInternetIcon;
                 }
 
@@ -39,9 +40,9 @@ Button {
 
         StyledText {
             text: {
-                if (!Network.wifiEnabled) return "NaN "
-                const st = Const.roundToDecimal(Network.connectedWifi?.signalStrength, 3) || 0
-                return `${st * 100}%`.padEnd(4, " ")
+                if (!Network.wifiEnabled)
+                    return "NaN ";
+                return `${Const.getPercent(Network.connectedWifi?.signalStrength || 0)}%`.padEnd(4, " ");
             }
         }
     }

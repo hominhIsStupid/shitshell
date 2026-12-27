@@ -86,7 +86,7 @@ Item {
                     }
 
                     StyledText {
-                        text: `Strength: ${Network.connectedWifi?.signalStrength}`
+                        text: `Strength: ${Const.getPercent(Network.connectedWifi?.signalStrength)}%`
                     }
 
                     StyledText {
@@ -144,7 +144,7 @@ Item {
                     }
 
                     StyledText {
-                        text: `Strength: ${Network.connectingWifi?.signalStrength}`
+                        text: `Strength: ${Const.getPercent(Network.connectingWifi?.signalStrength)}%`
                     }
 
                     StyledText {
@@ -184,7 +184,7 @@ Item {
                                 const signalStrength = Number(repeaterRoot.modelData?.signalStrength);
                                 const networkC = Const.Network;
 
-                                if (isNaN(signalStrength) || signalStrength <= 0) {
+                                if (Number.isNaN(signalStrength) || !Number.isFinite(signalStrength) || signalStrength <= 0) {
                                     return networkC.noInternetIcon + " " + formatted;
                                 }
 
@@ -249,7 +249,7 @@ Item {
                                 visible: root.showFocusedDetail
                                 child: ColumnLayout {
                                     StyledText {
-                                        text: `Strength: ${repeaterRoot.modelData?.signalStrength || 0}`
+                                        text: `Strength: ${Const.getPercent(repeaterRoot.modelData?.signalStrength || 0)}%`
                                     }
 
                                     StyledText {

@@ -33,13 +33,14 @@ Button {
         }
 
         StyledText {
-            text: `${Const.roundToDecimal(Audio.sinkAudioVolume * 100, 0)}%`.padEnd(4, " ")
+            text: `${Const.getPercent(Audio.sinkAudioVolume)}%`.padEnd(4, " ")
         }
     }
 
     onWheel: wheel => {
         const sign = wheel.angleDelta.y / Math.abs(wheel.angleDelta.y);
         Audio.setVolume(Audio.sinkAudioVolume + Const.Audio.volumeIncreasePerScrool * sign);
+        console.log(Audio.sinkAudioVolume);
     }
 
     onLeftClicked: {

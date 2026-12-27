@@ -13,9 +13,11 @@ Item {
     readonly property list<SavedNotify> savedNotify: NotificationCenter.savedNotify
 
     implicitHeight: childrenRect.height || 1
-    implicitWidth: childrenRect.width || 1
+    implicitWidth: 300
 
     ColumnLayout {
+        width: root.width
+
         StyledText {
             visible: root.savedNotify.length <= 0
             text: "No notification"
@@ -27,6 +29,7 @@ Item {
                 id: rpt
                 required property var modelData
 
+                Layout.fillWidth: true
                 color: Const.Colors.bg
 
                 child: ColumnLayout {

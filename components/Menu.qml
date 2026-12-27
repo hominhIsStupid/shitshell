@@ -20,7 +20,7 @@ LazyLoader {
         anchor.rect.x: {
             if (MenuState.caller && MenuState.menuOwnerWindow) {
                 const pos = MenuState.caller.mapToItem(MenuState.menuOwnerWindow.contentItem, 0, 0);
-                if (!isNaN(pos.x) && isFinite(pos.x) && Number(pos.x) >= 0) {
+                if (!Number.isNaN(pos.x) && Number.isFinite(pos.x) && Number(pos.x) >= 0) {
                     return pos.x - popup.width / 2;
                 }
             }

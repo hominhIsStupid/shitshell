@@ -46,7 +46,6 @@ Singleton {
     }
 
     function focusWorkspace(id: int): void {
-        console.log(`Focusing ${id}`)
         if (!root.workspaceIds.includes(id))
             return;
 

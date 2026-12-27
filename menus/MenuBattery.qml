@@ -17,7 +17,7 @@ Item {
 
         StyledText {
             text: {
-                let formatted = `Change Rate: ${Const.roundToDecimal(Battery.changeRate)}W `;
+                let formatted = `Change Rate: ${Const.getPercent(Battery.changeRate)}W `;
                 if (Battery.state === "Charging") {
                     formatted += `(${Const.formatTime(Battery.timeToFull)})`;
                 } else if (Battery.state === "Discharging") {
@@ -29,7 +29,7 @@ Item {
         }
 
         StyledText {
-            text: `Health: ${Const.roundToDecimal(Battery.healthPercentage)}%`
+            text: `Health: ${Number(Battery.healthPercentage).toFixed(3)}%`
             visible: Battery.healthSupported
         }
 
@@ -40,6 +40,8 @@ Item {
 
             Button {
                 text: Battery.currentProfile
+                margin: 5
+                verticalMargin: 2
                 onLeftClicked: {
                     Battery.cycleProfiles();
                 }
