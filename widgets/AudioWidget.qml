@@ -40,7 +40,6 @@ Button {
     onWheel: wheel => {
         const sign = wheel.angleDelta.y / Math.abs(wheel.angleDelta.y);
         Audio.setVolume(Audio.sinkAudioVolume + Const.Audio.volumeIncreasePerScrool * sign);
-        console.log(Audio.sinkAudioVolume);
     }
 
     onLeftClicked: {

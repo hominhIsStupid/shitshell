@@ -35,7 +35,7 @@ Item {
                     radius: 5
                     color: Const.Colors.fgDark
 
-                    property real basePercent: Audio.extraEnabled ? 1 : Audio.sinkAudioVolume
+                    property real basePercent: Const.clamp(Audio.sinkAudioVolume, 0, 1)
                     property real extraPercent: Audio.extraEnabled ? (Audio.sinkAudioVolume - 1) / (Audio.volumeLimit - 1) : 0
                     property real baseLength: scroolbase.implicitWidth / Audio.volumeLimit
                     property real extraLength: scroolbase.implicitWidth - scroolbase.baseLength

@@ -20,6 +20,7 @@ Item {
 
         StyledText {
             visible: root.savedNotify.length <= 0
+            Layout.alignment: Qt.AlignHCenter
             text: "No notification"
         }
 
@@ -37,6 +38,7 @@ Item {
 
                     RowLayout {
                         StyledText {
+                            font.bold: true
                             text: rpt.modelData.appName
                         }
 
