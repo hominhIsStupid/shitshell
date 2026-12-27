@@ -11,6 +11,7 @@ Item {
     id: root
     readonly property var setting: Const.Notification
     readonly property list<SavedNotify> savedNotify: NotificationCenter.savedNotify
+    readonly property bool haveNotify: root.savedNotify.length > 0
 
     implicitHeight: childrenRect.height || 1
     implicitWidth: 300
@@ -19,9 +20,28 @@ Item {
         width: root.width
 
         StyledText {
-            visible: root.savedNotify.length <= 0
+            visible: !root.haveNotify
             Layout.alignment: Qt.AlignHCenter
             text: "No notification"
+        }
+
+        RowLayout {
+            visible: root.haveNotify
+            spacing: 2
+
+            StyledText {
+                text: "Delete all:"
+            }
+
+            Button {
+                text: root.setting.deleteAllIcon
+                margin: 5
+                verticalMargin: 2
+
+                onLeftClicked: {
+                    NotificationCenter.removeAllNotify();
+                }
+            }
         }
 
         Repeater {
@@ -47,7 +67,7 @@ Item {
                             x: main.width - del.width
                             margin: 5
                             verticalMargin: 2
-                            text: "󰩺"
+                            text: root.setting.deleteSelectedIcon
 
                             onLeftClicked: {
                                 NotificationCenter.removeNotify(rpt.modelData.id);

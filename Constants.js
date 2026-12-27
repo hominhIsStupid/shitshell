@@ -156,6 +156,13 @@ const System = {
 const Notification = {
   widgetIcon: "󰂚",
   badgeIcon: "󱅫",
+  dismissPopupIcon: "󰩺",
+  deleteSelectedIcon: "󰩺",
+  deleteAllIcon: "󰩺",
+};
+
+const Tray = {
+  iconSize: 19,
 };
 
 function formatTime(seconds) {

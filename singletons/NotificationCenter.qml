@@ -53,6 +53,10 @@ Singleton {
         }
     }
 
+    function removeAllNotify() {
+        root.savedNotify = []
+    }
+
     Connections {
         target: root.server
 

@@ -42,6 +42,8 @@ LazyLoader {
                     child: ColumnLayout {
                         id: notifyMain
 
+                        width: 200
+
                         RowLayout {
                             StyledText {
                                 id: appName
@@ -54,7 +56,7 @@ LazyLoader {
                                 x: notifyMain.width - del.width
                                 margin: 5
                                 verticalMargin: 2
-                                text: "󰩺"
+                                text: Const.Notification.dismissPopupIcon
 
                                 onLeftClicked: {
                                     NotificationCenter.dismissNotify(dlg.modelData.id);

@@ -9,28 +9,13 @@ Singleton {
 
     property var hyprlandWorkspaces: Hyprland.workspaces.values
     default property var workspaces: []
-    property var workspaceIds: []
-
-    Component.onCompleted: {
-        root.getWorkspaces();
-
-        Hyprland.rawEvent.connect(event => {
-            const name = event?.name;
-            const data = event?.data;
-
-            root.getWorkspaces();
-        });
-    }
 
     function getWorkspaces(): void {
-        const hyprWorkspaces = Array(root.hyprlandWorkspaces)[0];
+        const hyprWorkspaces = [...root.hyprlandWorkspaces];
         let wss = [];
 
-        if (!hyprWorkspaces) {
+        if (!hyprWorkspaces)
             return;
-        }
-
-        root.workspaces = [];
 
         for (const ws of hyprWorkspaces) {
             wss.push({
@@ -38,17 +23,28 @@ Singleton {
                 focused: ws?.focused,
                 monitor: ws?.monitor?.id
             });
-
-            root.workspaceIds.push(ws.id);
         }
 
         root.workspaces = wss;
     }
 
     function focusWorkspace(id: int): void {
-        if (!root.workspaceIds.includes(id))
-            return;
+        if (root.workspaces.find(w => w.id === id))
+            Hyprland.dispatch(`hl.dsp.focus({ workspace = ${id} })`);
+    }
 
-        Hyprland.dispatch(`hl.dsp.focus({ workspace = ${id} })`);
+    Component.onCompleted: {
+        root.getWorkspaces();
+    }
+
+    Connections {
+        target: Hyprland
+
+        function onRawEvent(event: HyprlandEvent): void {
+            const name = event?.name;
+            const data = event?.data;
+
+            root.getWorkspaces();
+        }
     }
 }

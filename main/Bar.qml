@@ -36,6 +36,7 @@ PanelWindow {
         y: root.height / 2 - leftSide.height / 2
 
         Workspace {}
+        TrayWidget {}
     }
 
     RowLayout {
