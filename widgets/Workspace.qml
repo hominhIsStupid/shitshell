@@ -12,7 +12,7 @@ RoundedWidget {
             delegate: Button {
                 id: root
                 required property var modelData
-                property var col: {
+                readonly property var col: {
                     const colors = [Const.Colors.blue, Const.Colors.green, Const.Colors.purple];
                     const colorsHover = [Const.Colors.blueHover, Const.Colors.greenHover, Const.Colors.purpleHover];
                     const rem = root.modelData.monitor % colors.length;
