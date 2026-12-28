@@ -176,6 +176,7 @@ const Notification = {
 };
 
 const Tray = {
+  trayWidth: 300,
   iconSize: 19,
 };
 

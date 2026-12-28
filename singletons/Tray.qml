@@ -7,4 +7,6 @@ Singleton {
     id: root
 
     readonly property list<SystemTrayItem> trayItem: SystemTray.items.values
+
+    property QsMenuHandle currentTrayMenu: null
 }

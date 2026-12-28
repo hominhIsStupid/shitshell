@@ -13,7 +13,7 @@ Item {
     property alias verticalMargin: rw.verticalMargin
     property alias radius: rw.radius
     property bool blockInteract: false
-    property Item content: StyledText {
+    property QtObject content: StyledText {
         id: st
         text: "Button"
     }
@@ -24,7 +24,7 @@ Item {
 
     RoundedWidget {
         id: rw
-        color: ma.containsMouse ? root.hoverColor : root.color
+        color: ma.containsMouse && !root.blockInteract ? root.hoverColor : root.color
         margin: 0
         verticalMargin: 0
         child: root.content

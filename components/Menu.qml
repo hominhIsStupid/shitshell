@@ -59,5 +59,9 @@ LazyLoader {
                 child: root.content
             }
         }
+
+        Component.onCompleted: {
+            MenuState.isFocused = true
+        }
     }
 }
