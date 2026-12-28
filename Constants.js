@@ -116,6 +116,7 @@ const Battery = {
 };
 
 const Network = {
+  menuWidth: 300,
   iconByStrength: [
     {
       strength: 0.25,
@@ -164,7 +165,7 @@ const Audio = {
 };
 
 const System = {
-  spacing: 2,
+  spacing: 3,
 };
 
 const Notification = {

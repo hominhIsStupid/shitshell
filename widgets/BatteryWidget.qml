@@ -37,8 +37,8 @@ Button {
         MenuBattery {}
     }
 
-    onRightClicked: {
-        menuBattery.active = true
+    onLeftClicked: {
+        menuBattery.active = true;
         MenuState.toggleMenu(menuBattery.item, Window.window, root);
     }
 }

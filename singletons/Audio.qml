@@ -12,7 +12,7 @@ Singleton {
 
     readonly property PwNodeAudio sinkAudio: root.defaultAudioSink?.audio || null
     readonly property real sinkAudioVolume: Number(root.sinkAudio?.volume)
-    readonly property bool sinkAudioMuted: !!root.sinkAudio?.muted
+    readonly property bool sinkAudioMuted: Boolean(root.sinkAudio?.muted)
 
     property bool extraEnabled: false
     property real volumeLimit: 1

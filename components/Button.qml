@@ -1,10 +1,11 @@
 import QtQuick
+import QtQuick.Layouts
 import "../Constants.js" as Const
 
 Item {
     id: root
-    implicitHeight: childrenRect.height
-    implicitWidth: childrenRect.width
+    implicitHeight: rw.implicitHeight
+    implicitWidth: rw.implicitWidth
 
     property alias text: st.text
     property string color: Const.Colors.bg
@@ -12,8 +13,12 @@ Item {
     property alias margin: rw.margin
     property alias verticalMargin: rw.verticalMargin
     property alias radius: rw.radius
+    property alias leftMargin: rw.leftMargin
+    property alias rightMargin: rw.rightMargin
+    property alias topMargin: rw.topMargin
+    property alias bottomMargin: rw.bottomMargin
     property bool blockInteract: false
-    property QtObject content: StyledText {
+    property Item content: StyledText {
         id: st
         text: "Button"
     }
@@ -24,6 +29,7 @@ Item {
 
     RoundedWidget {
         id: rw
+        anchors.fill: parent
         color: ma.containsMouse && !root.blockInteract ? root.hoverColor : root.color
         margin: 0
         verticalMargin: 0

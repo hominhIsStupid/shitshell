@@ -22,7 +22,7 @@ Button {
         MenuNotification {}
     }
 
-    onRightClicked: {
+    onLeftClicked: {
         menuNotification.active = true;
         NotificationCenter.readAllNotify();
         MenuState.toggleMenu(menuNotification.item, Window.window, root);

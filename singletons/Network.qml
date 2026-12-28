@@ -12,7 +12,7 @@ Singleton {
     readonly property bool wifiEnabled: Networking.wifiEnabled
 
     readonly property WifiDevice wifiDevice: root.networkingDevices.find(d => d.type === DeviceType.Wifi) || null
-    readonly property bool scannerEnabled: !!root.wifiDevice?.scannerEnabled
+    readonly property bool scannerEnabled: Boolean(root.wifiDevice?.scannerEnabled)
     readonly property list<WifiNetwork> wifiNetworks: {
         const nets = [];
 
