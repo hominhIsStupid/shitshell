@@ -143,6 +143,8 @@ const Network = {
 };
 
 const Audio = {
+  disableMuteOnVolumeChange: true,
+  extraVolumeLimit: 1.5,
   iconByVolume: [
     {
       volume: 0.3,
@@ -153,7 +155,7 @@ const Audio = {
       icon: "󰖀",
     },
     {
-      volume: 1.5,
+      volume: Infinity,
       icon: "󰕾",
     },
   ],
@@ -162,6 +164,7 @@ const Audio = {
   volumeIncreasePerScrool: 0.05,
   volumeScroolbarColor: Colors.blue,
   extraScroolbarColor: Colors.yellow,
+  mutedScroolbarColor: Colors.red,
 };
 
 const System = {

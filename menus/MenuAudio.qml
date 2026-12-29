@@ -45,7 +45,7 @@ Item {
                         implicitHeight: scroolbase.height
                         implicitWidth: scroolbase.basePercent * scroolbase.baseLength
                         radius: scroolbase.radius
-                        color: root.settings.volumeScroolbarColor
+                        color: Audio.sinkAudioMuted ? root.settings.mutedScroolbarColor : root.settings.volumeScroolbarColor
                     }
 
                     Rectangle {
@@ -89,6 +89,23 @@ Item {
                             Audio.setVolume(Audio.sinkAudioVolume + Const.Audio.volumeIncreasePerScrool * sign);
                         }
                     }
+                }
+            }
+        }
+
+        RowLayout {
+            spacing: 2
+
+            StyledText {
+                text: "Mute:"
+            }
+
+            Button {
+                text: Audio.sinkAudioMuted ? "On" : "Off"
+                margin: 5
+                verticalMargin: 2
+                onLeftClicked: {
+                    Audio.toggleMute();
                 }
             }
         }

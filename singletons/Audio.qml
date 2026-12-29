@@ -3,6 +3,7 @@ pragma Singleton
 import Quickshell
 import Quickshell.Services.Pipewire
 import QtQuick
+import "../Constants.js" as Const
 
 Singleton {
     id: root
@@ -30,6 +31,9 @@ Singleton {
     }
 
     function setVolume(volume: real): void {
+        if (root.sinkAudioMuted) {
+            root.toggleMute();
+        }
         Pipewire.defaultAudioSink.audio.volume = Math.max(Math.min(volume, root.volumeLimit), 0);
     }
 
@@ -42,7 +46,7 @@ Singleton {
     }
 
     onExtraEnabledChanged: {
-        root.volumeLimit = root.extraEnabled ? 1.5 : 1;
+        root.volumeLimit = root.extraEnabled ? Const.Audio.extraVolumeLimit : 1;
         root.setVolume(Math.max(Math.min(root.sinkAudioVolume, root.volumeLimit), 0));
     }
 }
