@@ -9,7 +9,7 @@ Item {
     implicitWidth: childrenRect.width
 
     ColumnLayout {
-        spacing: 0
+        spacing: 2
 
         StyledText {
             text: `Current State: ${Battery.state}`
@@ -29,8 +29,13 @@ Item {
         }
 
         StyledText {
-            text: `Health: ${Number(Battery.healthPercentage).toFixed(3)}%`
             visible: Battery.healthSupported
+            text: `Health: ${Number(Battery.healthPercentage).toFixed(3)}%`
+        }
+
+        StyledText {
+            visible: Battery.degradationReason !== "Invalid"
+            text: `Degradation Reason: ${Battery.degradationReason}`
         }
 
         RowLayout {
@@ -44,6 +49,21 @@ Item {
                 verticalMargin: 2
                 onLeftClicked: {
                     Battery.cycleProfiles();
+                }
+            }
+        }
+
+        RowLayout {
+            StyledText {
+                text: "Idle Inhibitor:"
+            }
+
+            Button {
+                text: Battery.isInhibitorRunning ? "On" : "Off"
+                margin: 5
+                verticalMargin: 2
+                onLeftClicked: {
+                    Battery.toggleInhibitor();
                 }
             }
         }

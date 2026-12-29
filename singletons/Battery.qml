@@ -2,6 +2,7 @@ pragma Singleton
 
 import Quickshell
 import Quickshell.Services.UPower
+import Quickshell.Io
 import QtQuick
 
 Singleton {
@@ -48,5 +49,16 @@ Singleton {
         default:
             PowerProfiles.profile = PowerProfile.Balanced;
         }
+    }
+
+    Process {
+        id: idleInhibitor
+        command: ["systemd-inhibit", "--what=idle:sleep", "--who=quickshell", "--why=Shitshell's Idle Inhibitor enabled", "--mode=block", "sleep", "infinity"]
+    }
+
+    readonly property bool isInhibitorRunning: idleInhibitor.running
+
+    function toggleInhibitor() {
+        idleInhibitor.running = !idleInhibitor.running;
     }
 }
