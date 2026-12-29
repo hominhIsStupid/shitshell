@@ -54,6 +54,8 @@ Item {
         }
 
         RowLayout {
+            visible: Battery.isInhibitorAvailable
+
             StyledText {
                 text: "Idle Inhibitor:"
             }

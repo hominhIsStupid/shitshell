@@ -51,6 +51,19 @@ Singleton {
         }
     }
 
+    property bool isInhibitorAvailable: false
+
+    Process {
+        command: ["sh", "-c", "command -v systemd-inhibit"]
+        running: true
+
+        onExited: (exitCode, exitStatus) => {
+            if (exitCode === 0) {
+                root.isInhibitorAvailable = true
+            }
+        }
+    }
+
     Process {
         id: idleInhibitor
         command: ["systemd-inhibit", "--what=idle:sleep", "--who=quickshell", "--why=Shitshell's Idle Inhibitor enabled", "--mode=block", "sleep", "infinity"]
