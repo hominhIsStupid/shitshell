@@ -177,20 +177,16 @@ Item {
                     Button {
                         Layout.fillWidth: true
                         visible: repeaterRoot.modelData?.name
+                        margin: 5
                         verticalMargin: 3
                         text: {
                             const formatted = repeaterRoot.modelData?.name || "Unknown";
                             const signalStrength = Number(repeaterRoot.modelData?.signalStrength);
-                            const networkC = Const.Network;
 
-                            if (Number.isNaN(signalStrength) || !Number.isFinite(signalStrength) || signalStrength <= 0) {
-                                return networkC.noInternetIcon + " " + formatted;
-                            }
+                            if (Number.isNaN(signalStrength) || !Number.isFinite(signalStrength) || signalStrength <= 0)
+                                return Const.Network.noInternetIcon + " " + formatted;
 
-                            for (const i of networkC.iconByStrength) {
-                                if (signalStrength <= i.strength)
-                                    return i.icon + " " + formatted;
-                            }
+                            return Const.getIconFromValue(signalStrength, Const.Network.iconList) + " " + formatted;
                         }
 
                         onLeftClicked: {

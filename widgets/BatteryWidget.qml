@@ -10,20 +10,16 @@ Button {
     id: root
     color: Const.Colors.bgStorm
     hoverColor: Const.Colors.bgStormHover
+    margin: 2
     content: RowLayout {
-        spacing: 2
+        spacing: 1
 
         StyledText {
             text: {
-                const battery = Const.Battery;
-
                 if (Battery.isCharging)
-                    return battery.chargingIcon;
+                    return Const.Battery.chargingIcon;
 
-                for (const i of battery.iconByPercentage) {
-                    if (Battery.percentage <= i.percent)
-                        return i.icon;
-                }
+                return Const.getIconFromValue(Battery.percentage, Const.Battery.iconList);
             }
         }
 

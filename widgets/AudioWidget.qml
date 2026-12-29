@@ -10,25 +10,19 @@ Button {
     id: root
     color: Const.Colors.bgStorm
     hoverColor: Const.Colors.bgStormHover
+    margin: 2
     content: RowLayout {
-        spacing: 2
+        spacing: 1
 
         StyledText {
             text: {
-                const audioC = Const.Audio;
-
                 if (!Audio.ready)
-                    return audioC.offIcon;
+                    return Const.Audio.offIcon;
 
                 if (Audio.sinkAudioMuted)
-                    return audioC.muteIcon;
+                    return Const.Audio.muteIcon;
 
-                const volume = Number(Audio.sinkAudioVolume);
-
-                for (const i of audioC.iconByVolume) {
-                    if (volume <= i.volume)
-                        return i.icon;
-                }
+                return Const.getIconFromValue(Number(Audio.sinkAudioVolume), Const.Audio.iconList);
             }
         }
 

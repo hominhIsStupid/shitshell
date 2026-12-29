@@ -17,5 +17,7 @@ RoundedWidget {
         NetworkWidget {}
 
         AudioWidget {}
+
+        BrightnessWidget {}
     }
 }

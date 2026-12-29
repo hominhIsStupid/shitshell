@@ -10,31 +10,27 @@ Button {
     id: root
     color: Const.Colors.bgStorm
     hoverColor: Const.Colors.bgStormHover
+    margin: 2
     content: RowLayout {
-        spacing: 2
+        spacing: 1
 
         StyledText {
             text: {
-                const networkC = Const.Network;
                 const wifi = Network.connectedWifi;
 
                 if (!Network.wifiEnabled) {
-                    return networkC.wifiOffIcon;
+                    return Const.Network.wifiOffIcon;
                 }
 
                 if (!wifi)
-                    return networkC.noInternetIcon;
+                    return Const.Network.noInternetIcon;
 
                 const signalStrength = Number(wifi?.signalStrength);
 
-                if (Number.isNaN(signalStrength) || !Number.isFinite(signalStrength) || signalStrength <= 0) {
-                    return networkC.noInternetIcon;
-                }
+                if (Number.isNaN(signalStrength) || !Number.isFinite(signalStrength) || signalStrength <= 0)
+                    return Const.Network.noInternetIcon;
 
-                for (const i of networkC.iconByStrength) {
-                    if (signalStrength <= i.strength)
-                        return i.icon;
-                }
+                return Const.getIconFromValue(signalStrength, Const.Network.iconList);
             }
         }
 
