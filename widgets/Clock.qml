@@ -4,6 +4,6 @@ import QtQuick
 
 RoundedWidget {
 	child: StyledText {
-		text: Time.time
+		text: String(Time.time)
 	}
 }

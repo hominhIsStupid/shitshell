@@ -7,7 +7,7 @@ import "../Constants.js" as Const
 Singleton {
 	id: root
 
-	readonly property string time: {
+	readonly property var time: {
 		const date = clock?.date;
 		if (!date)
 			return "No time";
