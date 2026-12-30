@@ -10,8 +10,9 @@ Singleton {
 
 	readonly property NotificationServer server: NotificationServer {}
 	property list<SavedNotify> savedNotify: []
-	readonly property list<SavedNotify> shownNotify: root.savedNotify.filter(n => !n.dismissed)
+	readonly property list<SavedNotify> shownNotify: root.noPopup ? [] : root.savedNotify.filter(n => !n.dismissed)
 	readonly property list<SavedNotify> unreadNotify: root.savedNotify.filter(n => !n.read)
+	property bool noPopup: false
 
 	function dismissNotify(id: int): void {
 		const notify = root.savedNotify.find(n => n.notifyId == id);
@@ -44,6 +45,10 @@ Singleton {
 
 	function removeAllNotify() {
 		root.savedNotify = [];
+	}
+
+	function toggleNoPopup() {
+		root.noPopup = !root.noPopup;
 	}
 
 	Component {

@@ -20,6 +20,24 @@ Item {
 	ColumnLayout {
 		width: root.width
 
+		RowLayout {
+			spacing: 2
+
+			StyledText {
+				text: "No Popup:"
+			}
+
+			Button {
+				text: NotificationCenter.noPopup ? "On" : "Off"
+				margin: 5
+				verticalMargin: 2
+
+				onLeftClicked: {
+					NotificationCenter.toggleNoPopup();
+				}
+			}
+		}
+
 		StyledText {
 			visible: !root.haveNotify
 			Layout.alignment: Qt.AlignHCenter

@@ -35,6 +35,7 @@ LazyLoader {
 
 					required property SavedNotify modelData
 
+					Layout.fillWidth: true
 					margin: 5
 					verticalMargin: 5
 					border.width: 2
