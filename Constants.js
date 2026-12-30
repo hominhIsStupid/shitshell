@@ -186,6 +186,7 @@ const Tray = {
 
 const Brightness = {
   updateRate: 100, // By milisecond
+  brightnessChangePerScrool: 0.05,
   iconList: [ // This is by percentage
     {
       value: 0.14,

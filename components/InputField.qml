@@ -1,37 +1,40 @@
+import "../Constants.js" as Const
 import QtQuick
 import QtQuick.Controls
-import "../Constants.js" as Const
 
 Item {
-    id: root
-    implicitHeight: childrenRect.height
-    implicitWidth: childrenRect.width
+	id: root
 
-    property alias placeholderText: tf.placeholderText
-    property bool isPassword: false
-    property alias text: tf.text
-    signal accepted(content: string)
+	property alias placeholderText: tf.placeholderText
+	property bool isPassword: false
+	property alias text: tf.text
 
-    TextField {
-        id: tf
-        color: Const.InputField.textColor
-        font.pointSize: Const.Font.size
-        font.family: Const.Font.family
-        placeholderText: "Placeholder"
-        placeholderTextColor: Const.InputField.placeholderColor
-        echoMode: root.isPassword ? TextInput.Password : TextInput.Normal
-        passwordCharacter: "*"
+	signal accepted(string content)
 
-        onAccepted: {
-            root.accepted(tf.text);
-        }
+	implicitHeight: childrenRect.height
+	implicitWidth: childrenRect.width
 
-        background: Rectangle {
-            radius: Const.InputField.radius
-            color: Const.InputField.bg
-            border.color: Const.InputField.borderColor
-            border.width: Const.InputField.borderWidth
-            implicitWidth: root.implicitWidth
-        }
-    }
+	TextField {
+		id: tf
+
+		color: Const.InputField.textColor
+		font.pointSize: Const.Font.size
+		font.family: Const.Font.family
+		placeholderText: "Placeholder"
+		placeholderTextColor: Const.InputField.placeholderColor
+		echoMode: root.isPassword ? TextInput.Password : TextInput.Normal
+		passwordCharacter: "*"
+
+		background: Rectangle {
+			radius: Const.InputField.radius
+			color: Const.InputField.bg
+			border.color: Const.InputField.borderColor
+			border.width: Const.InputField.borderWidth
+			implicitWidth: root.implicitWidth
+		}
+
+		onAccepted: {
+			root.accepted(tf.text);
+		}
+	}
 }

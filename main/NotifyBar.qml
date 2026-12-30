@@ -1,26 +1,25 @@
-import Quickshell
-import Quickshell.Widgets
+import "../Constants.js" as Const
+import "../components/"
+import "../singletons/"
+import "../widgets/"
 import QtQuick
 import QtQuick.Layouts
-import "../components/"
-import "../widgets/"
-import "../singletons/"
-import "../Constants.js" as Const
+import Quickshell
+import Quickshell.Widgets
 
 PanelWindow {
-    id: root
+	id: root
 
-    anchors {
-        top: true
-        left: true
-        right: true
-    }
+	color: "transparent"
+	implicitHeight: 1
 
-    color: "transparent"
+	anchors {
+		top: true
+		left: true
+		right: true
+	}
 
-    implicitHeight: 1
-
-    NotifyPopup {
-        panel: root
-    }
+	NotifyPopup {
+		panel: root
+	}
 }

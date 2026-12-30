@@ -7,110 +7,114 @@ import "../components/"
 import "../Constants.js" as Const
 
 Item {
-    id: root
-    implicitHeight: childrenRect.height
-    implicitWidth: Const.Tray.trayWidth
+	id: root
 
-    readonly property QsMenuHandle menuHandle: Tray.currentTrayMenu
+	readonly property QsMenuHandle menuHandle: Tray.currentTrayMenu
 
-    Component {
-        id: ico
-        Image {
-            asynchronous: true
-            sourceSize.width: Const.Tray.iconSize
-            sourceSize.height: Const.Tray.iconSize
-        }
-    }
+	implicitHeight: childrenRect.height
+	implicitWidth: Const.Tray.trayWidth
 
-    Component {
-        id: ti
+	Component {
+		id: ico
 
-        Button {
-            id: b
-            required property QsMenuEntry modelData
-            readonly property bool isChecked: b.modelData?.checkState === 2
+		Image {
+			asynchronous: true
+			sourceSize.width: Const.Tray.iconSize
+			sourceSize.height: Const.Tray.iconSize
+		}
+	}
 
-            verticalMargin: 2
-            blockInteract: b.isChecked
+	Component {
+		id: ti
 
-            content: RowLayout {
-                Item {
-                    visible: Boolean(b.modelData?.icon)
+		Button {
+			id: b
 
-                    implicitHeight: Const.Tray.iconSize
-                    implicitWidth: Const.Tray.iconSize
+			required property QsMenuEntry modelData
+			readonly property bool isChecked: b.modelData?.checkState === 2
 
-                    Component.onCompleted: {
-                        if (b.modelData?.icon)
-                            ico.createObject(this, {
-                                source: b.modelData.icon
-                            });
-                    }
-                }
+			verticalMargin: 2
+			blockInteract: b.isChecked
+			margin: (root.width - content.implicitWidth) / 2
 
-                StyledText {
-                    text: b.modelData?.text || ""
-                    color: b.isChecked ? Const.Colors.green : Const.Colors.fg
-                }
-            }
+			content: RowLayout {
+				Item {
+					visible: Boolean(b.modelData?.icon)
+					implicitHeight: Const.Tray.iconSize
+					implicitWidth: Const.Tray.iconSize
 
-            margin: (root.width - content.implicitWidth) / 2
+					Component.onCompleted: {
+						if (b.modelData?.icon)
+							ico.createObject(this, {
+								source: b.modelData.icon
+							});
+					}
+				}
 
-            onLeftClicked: {
-                b.modelData.triggered();
-            }
-        }
-    }
+				StyledText {
+					text: b.modelData?.text || ""
+					color: b.isChecked ? Const.Colors.green : Const.Colors.fg
+				}
+			}
 
-    Component {
-        id: sep
-        Item {
-            implicitHeight: 15
-            implicitWidth: root.width
+			onLeftClicked: {
+				b.modelData.triggered();
+			}
+		}
+	}
 
-            Rectangle {
-                x: parent.width / 2 - width / 2
-                y: parent.height / 2 - height / 2
-                implicitHeight: 2
-                implicitWidth: root.width * 0.8
-                color: Const.Colors.fg
-                radius: 10
-            }
-        }
-    }
+	Component {
+		id: sep
 
-    QsMenuOpener {
-        id: mnopnr
-        menu: root.menuHandle
-    }
+		Item {
+			implicitHeight: 15
+			implicitWidth: root.width
 
-    ColumnLayout {
-        spacing: 2
-        width: root.width
-        visible: root.menuHandle
+			Rectangle {
+				x: parent.width / 2 - width / 2
+				y: parent.height / 2 - height / 2
+				implicitHeight: 2
+				implicitWidth: root.width * 0.8
+				color: Const.Colors.fg
+				radius: 10
+			}
+		}
+	}
 
-        Repeater {
-            model: mnopnr.children.values
-            delegate: Item {
-                id: rpt
-                required property QsMenuEntry modelData
+	QsMenuOpener {
+		id: mnopnr
 
-                implicitHeight: childrenRect.height
-                implicitWidth: childrenRect.width
+		menu: root.menuHandle
+	}
 
-                children: {
-                    if (rpt.modelData?.isSeparator) {
-                        return [sep.createObject(rpt)];
-                    }
+	ColumnLayout {
+		spacing: 2
+		width: root.width
+		visible: root.menuHandle
 
-                    if (MenuState.isFocused && rpt.modelData?.text)
-                        return [ti.createObject(rpt, {
-                                modelData: rpt.modelData
-                            })];
+		Repeater {
+			model: mnopnr.children.values
 
-                    return [];
-                }
-            }
-        }
-    }
+			delegate: Item {
+				id: rpt
+
+				required property QsMenuEntry modelData
+
+				implicitHeight: childrenRect.height
+				implicitWidth: childrenRect.width
+				children: {
+					if (rpt.modelData?.isSeparator) {
+						return [sep.createObject(rpt)];
+					}
+
+					if (MenuState.isFocused && rpt.modelData?.text)
+						return [ti.createObject(rpt, {
+								modelData: rpt.modelData
+							})];
+
+					return [];
+				}
+			}
+		}
+	}
 }

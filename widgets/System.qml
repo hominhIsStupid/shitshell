@@ -1,23 +1,23 @@
-import Quickshell
+import "../Constants.js" as Const
+import "../components/"
+import "../menus/"
+import "../singletons/"
 import QtQuick
 import QtQuick.Layouts
-import "../singletons/"
-import "../menus/"
-import "../components/"
-import "../Constants.js" as Const
+import Quickshell
 
 RoundedWidget {
-    id: root
+	id: root
 
-    child: RowLayout {
-        spacing: Const.System.spacing
+	child: RowLayout {
+		spacing: Const.System.spacing
 
-        BatteryWidget {}
+		BatteryWidget {}
 
-        NetworkWidget {}
+		NetworkWidget {}
 
-        AudioWidget {}
+		AudioWidget {}
 
-        BrightnessWidget {}
-    }
+		BrightnessWidget {}
+	}
 }

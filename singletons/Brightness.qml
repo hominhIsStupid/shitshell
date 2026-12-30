@@ -1,75 +1,104 @@
 pragma Singleton
-
+import "../Constants.js" as Const
+import QtQuick
 import Quickshell
 import Quickshell.Io
-import QtQuick
-import "../Constants.js" as Const
 
 Singleton {
-    id: root
+	id: root
 
-    property bool isBrightnessAvailable: false
-    property int currentPoint
-    property int maxPoint
-    readonly property real currentPercent: root.currentPoint / root.maxPoint
+	property bool isBrightnessAvailable: false
+	property int currentPoint
+	property int maxPoint
+	readonly property real currentPercent: root.currentPoint / root.maxPoint
 
-    Process {
-        command: ["sh", "-c", "command -v brightnessctl"]
-        running: true
+	function getMaxBrightness() {
+		const resultMax = getter.createObject(root, {
+			"command": ["brightnessctl", "m"],
+			"running": true
+		});
+		resultMax.result.connect(data => {
+			root.maxPoint = Number(data);
+			resultMax.destroy();
+		});
+	}
 
-        onExited: (exitCode, exitStatus) => {
-            if (exitCode === 0) {
-                root.isBrightnessAvailable = true;
-            }
-        }
-    }
+	function getCurrentBrightness() {
+		const resultCurrent = getter.createObject(root, {
+			"command": ["brightnessctl", "g"],
+			"running": true
+		});
+		resultCurrent.result.connect(data => {
+			root.currentPoint = Number(data);
+			resultCurrent.destroy();
+		});
+	}
 
-    Component {
-        id: getter
-        Process {
-            id: getterProcess
-            signal result(data: string)
+	function setBrightness(value) {
+		const compSetter = setter.createObject(root, {
+			"running": true,
+			"command": ["brightnessctl", "s", String(value)]
+		});
+		compSetter.result.connect(success => {
+			if (!success)
+				console.warn("Invalid brightness value");
 
-            stdout: StdioCollector {
-                onStreamFinished: getterProcess.result(text)
-            }
-        }
-    }
+			compSetter.destroy();
+		});
+	}
 
-    function getMaxBrightness() {
-        const resultMax = getter.createObject(root, {
-            command: ["brightnessctl", "m"],
-            running: true
-        });
+	onIsBrightnessAvailableChanged: {
+		if (root.isBrightnessAvailable)
+			root.getMaxBrightness();
+	}
 
-        resultMax.result.connect(data => {
-            root.maxPoint = Number(data);
-            resultMax.destroy();
-        });
-    }
+	Process {
+		command: ["sh", "-c", "command -v brightnessctl"]
+		running: true
 
-    function getCurrentBrightness() {
-        const resultCurrent = getter.createObject(root, {
-            command: ["brightnessctl", "g"],
-            running: true
-        });
+		onExited: (exitCode, exitStatus) => {
+			if (exitCode === 0)
+				root.isBrightnessAvailable = true;
+		}
+	}
 
-        resultCurrent.result.connect(data => {
-            root.currentPoint = Number(data);
-            resultCurrent.destroy();
-        });
-    }
+	Component {
+		id: getter
 
-    onIsBrightnessAvailableChanged: {
-        if (root.isBrightnessAvailable) root.getMaxBrightness()
-    }
+		Process {
+			id: getterProcess
 
-    Timer {
-        interval: Const.Brightness.updateRate
-        repeat: true
-        running: root.isBrightnessAvailable
-        onTriggered: {
-            root.getCurrentBrightness();
-        }
-    }
+			signal result(string data)
+
+			stdout: StdioCollector {
+				onStreamFinished: getterProcess.result(text)
+			}
+		}
+	}
+
+	Component {
+		id: setter
+
+		Process {
+			id: setterProcess
+
+			signal result(bool success)
+
+			stderr: StdioCollector {
+				onStreamFinished: {
+					setterProcess.result(!(text.includes("invalid") || text.includes("Invalid")));
+				}
+			}
+		}
+	}
+
+	Timer {
+		interval: Const.Brightness.updateRate
+		repeat: true
+		running: root.isBrightnessAvailable
+
+		onTriggered: {
+			root.getCurrentBrightness();
+		}
+	}
 }

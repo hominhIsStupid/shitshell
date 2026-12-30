@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+QMLFORMAT=$(command -v qmlformat 2>/dev/null || true)
+if [ -z "$QMLFORMAT" ] && [ -x /usr/lib/qt6/bin/qmlformat ]; then
+    QMLFORMAT=/usr/lib/qt6/bin/qmlformat
+fi
+if [ -z "$QMLFORMAT" ]; then
+    echo "pre-commit: qmlformat not found but allow anyway" >&2
+    exit 0
+fi
+
+git ls-files -z -- '*.qml' | xargs -0 -r "$QMLFORMAT" -i

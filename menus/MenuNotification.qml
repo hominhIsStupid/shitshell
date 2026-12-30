@@ -8,82 +8,86 @@ import "../types/"
 import "../Constants.js" as Const
 
 Item {
-    id: root
-    readonly property var setting: Const.Notification
-    readonly property list<SavedNotify> savedNotify: NotificationCenter.savedNotify
-    readonly property bool haveNotify: root.savedNotify.length > 0
+	id: root
 
-    implicitHeight: childrenRect.height || 1
-    implicitWidth: 300
+	readonly property var setting: Const.Notification
+	readonly property list<SavedNotify> savedNotify: NotificationCenter.savedNotify
+	readonly property bool haveNotify: root.savedNotify.length > 0
 
-    ColumnLayout {
-        width: root.width
+	implicitHeight: childrenRect.height || 1
+	implicitWidth: 300
 
-        StyledText {
-            visible: !root.haveNotify
-            Layout.alignment: Qt.AlignHCenter
-            text: "No notification"
-        }
+	ColumnLayout {
+		width: root.width
 
-        RowLayout {
-            visible: root.haveNotify
-            spacing: 2
+		StyledText {
+			visible: !root.haveNotify
+			Layout.alignment: Qt.AlignHCenter
+			text: "No notification"
+		}
 
-            StyledText {
-                text: "Delete all:"
-            }
+		RowLayout {
+			visible: root.haveNotify
+			spacing: 2
 
-            Button {
-                text: root.setting.deleteAllIcon
-                margin: 5
-                verticalMargin: 2
+			StyledText {
+				text: "Delete all:"
+			}
 
-                onLeftClicked: {
-                    NotificationCenter.removeAllNotify();
-                }
-            }
-        }
+			Button {
+				text: root.setting.deleteAllIcon
+				margin: 5
+				verticalMargin: 2
 
-        Repeater {
-            model: root.savedNotify
-            delegate: RoundedWidget {
-                id: rpt
-                required property var modelData
+				onLeftClicked: {
+					NotificationCenter.removeAllNotify();
+				}
+			}
+		}
 
-                Layout.fillWidth: true
-                color: Const.Colors.bg
+		Repeater {
+			model: root.savedNotify
 
-                child: ColumnLayout {
-                    id: main
+			delegate: RoundedWidget {
+				id: rpt
 
-                    RowLayout {
-                        StyledText {
-                            font.bold: true
-                            text: rpt.modelData.appName
-                        }
+				required property var modelData
 
-                        Button {
-                            id: del
-                            x: main.width - del.width
-                            margin: 5
-                            verticalMargin: 2
-                            text: root.setting.deleteSelectedIcon
+				Layout.fillWidth: true
+				color: Const.Colors.bg
 
-                            onLeftClicked: {
-                                NotificationCenter.removeNotify(rpt.modelData.id);
-                            }
-                        }
-                    }
+				child: ColumnLayout {
+					id: main
 
-                    StyledText {
-                        text: rpt.modelData.summary
-                    }
+					RowLayout {
+						StyledText {
+							font.bold: true
+							text: rpt.modelData.appName
+						}
 
-                    StyledText {
-                        text: rpt.modelData.body
-                    }
-                }
-            }
-        }
-    }
+						Button {
+							id: del
+
+							x: main.width - del.width
+							margin: 5
+							verticalMargin: 2
+							text: root.setting.deleteSelectedIcon
+
+							onLeftClicked: {
+								NotificationCenter.removeNotify(rpt.modelData.notifyId);
+							}
+						}
+					}
+
+					StyledText {
+						text: rpt.modelData.summary
+					}
+
+					StyledText {
+						text: rpt.modelData.body
+					}
+				}
+			}
+		}
+	}
 }

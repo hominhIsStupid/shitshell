@@ -1,46 +1,45 @@
-import Quickshell
+import "../Constants.js" as Const
+import "../components/"
+import "../menus/"
+import "../singletons/"
 import QtQuick
 import QtQuick.Layouts
-import "../singletons/"
-import "../menus/"
-import "../components/"
-import "../Constants.js" as Const
+import Quickshell
 
 Button {
-    id: root
-    color: Const.Colors.bgStorm
-    hoverColor: Const.Colors.bgStormHover
-    visible: Brightness.isBrightnessAvailable
-    margin: 2
+	id: root
 
-    content: RowLayout {
-        spacing: 1
+	color: Const.Colors.bgStorm
+	hoverColor: Const.Colors.bgStormHover
+	visible: Brightness.isBrightnessAvailable
+	margin: 2
 
-        StyledText {
-            text: {
-                Const.getIconFromValue(Brightness.currentPercent, Const.Brightness.iconList)
-            }
-        }
+	content: RowLayout {
+		spacing: 1
 
-        StyledText {
-            text: `${Const.getPercent(Brightness.currentPercent)}%`.padEnd(4, " ")
-        }
-    }
+		StyledText {
+			text: {
+				Const.getIconFromValue(Brightness.currentPercent, Const.Brightness.iconList);
+			}
+		}
 
-    onWheel: wheel => {
-        const sign = wheel.angleDelta.y / Math.abs(wheel.angleDelta.y);
-    }
+		StyledText {
+			text: `${Const.getPercent(Brightness.currentPercent)}%`.padEnd(4, " ")
+		}
+	}
 
-    onLeftClicked: {
-    }
+	onWheel: wheel => {
+		const sign = (wheel.angleDelta.y / Math.abs(wheel.angleDelta.y)) >= 0 ? "+" : "-";
+		Brightness.setBrightness(`5%` + sign);
+	}
+	onLeftClicked: {
+		menuBrightness.active = true;
+		MenuState.toggleMenu(menuBrightness.item, Window.window, root);
+	}
 
-    LazyLoader {
-        id: menuBrightness
-        MenuBrightness {}
-    }
+	LazyLoader {
+		id: menuBrightness
 
-    onRightClicked: {
-        menuBrightness.active = true;
-        MenuState.toggleMenu(menuBrightness.item, Window.window, root);
-    }
+		MenuBrightness {}
+	}
 }

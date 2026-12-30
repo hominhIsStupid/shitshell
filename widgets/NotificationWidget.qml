@@ -6,25 +6,26 @@ import "../menus/"
 import "../Constants.js" as Const
 
 Button {
-    id: root
+	id: root
 
-    readonly property var unreadNotify: [...NotificationCenter.unreadNotify]
-    readonly property var setting: Const.Notification
+	readonly property var unreadNotify: [...NotificationCenter.unreadNotify]
+	readonly property var setting: Const.Notification
 
-    content: RoundedWidget {
-        child: StyledText {
-            text: NotificationCenter.unreadNotify.length > 0 ? root.setting.badgeIcon : root.setting.widgetIcon
-        }
-    }
+	content: RoundedWidget {
+		child: StyledText {
+			text: NotificationCenter.unreadNotify.length > 0 ? root.setting.badgeIcon : root.setting.widgetIcon
+		}
+	}
 
-    LazyLoader {
-        id: menuNotification
-        MenuNotification {}
-    }
+	onLeftClicked: {
+		menuNotification.active = true;
+		NotificationCenter.readAllNotify();
+		MenuState.toggleMenu(menuNotification.item, Window.window, root);
+	}
 
-    onLeftClicked: {
-        menuNotification.active = true;
-        NotificationCenter.readAllNotify();
-        MenuState.toggleMenu(menuNotification.item, Window.window, root);
-    }
+	LazyLoader {
+		id: menuNotification
+
+		MenuNotification {}
+	}
 }

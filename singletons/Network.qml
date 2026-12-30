@@ -6,120 +6,115 @@ import QtQuick
 import "../Constants.js" as Const
 
 Singleton {
-    id: root
+	id: root
 
-    readonly property list<NetworkDevice> networkingDevices: Networking.devices.values
-    readonly property bool wifiEnabled: Networking.wifiEnabled
+	readonly property list<NetworkDevice> networkingDevices: Networking.devices.values
+	readonly property bool wifiEnabled: Networking.wifiEnabled
+	readonly property WifiDevice wifiDevice: root.networkingDevices.find(d => d.type === DeviceType.Wifi) || null
+	readonly property bool scannerEnabled: Boolean(root.wifiDevice?.scannerEnabled)
+	readonly property list<WifiNetwork> wifiNetworks: {
+		const nets = [];
 
-    readonly property WifiDevice wifiDevice: root.networkingDevices.find(d => d.type === DeviceType.Wifi) || null
-    readonly property bool scannerEnabled: Boolean(root.wifiDevice?.scannerEnabled)
-    readonly property list<WifiNetwork> wifiNetworks: {
-        const nets = [];
+		if (root.wifiDevice?.networks) {
+			for (const wn of root.wifiDevice.networks.values) {
+				if (wn)
+					nets.push(wn);
+			}
+		}
 
-        if (root.wifiDevice?.networks) {
-            for (const wn of root.wifiDevice.networks.values) {
-                if (wn)
-                    nets.push(wn);
-            }
-        }
+		return nets;
+	}
+	readonly property list<WifiNetwork> sortedWifiNetworks: {
+		const wns = [];
+		if (root.wifiNetworks) {
+			for (const wn of root.wifiNetworks) {
+				if (wn)
+					if (wn !== root.connectedWifi)
+						if (wn !== root.connectingWifi)
+							wns.push(wn);
+			}
 
-        return nets;
-    }
+			wns.sort((a, b) => (b.signalStrength - a.signalStrength));
+		}
 
-    readonly property list<WifiNetwork> sortedWifiNetworks: {
-        const wns = [];
-        if (root.wifiNetworks) {
-            for (const wn of root.wifiNetworks) {
-                if (wn)
-                    if (wn !== root.connectedWifi)
-                        if (wn !== root.connectingWifi)
-                            wns.push(wn);
-            }
+		return wns;
+	}
+	readonly property WifiNetwork connectedWifi: root.wifiNetworks.find(n => n.connected) || null
+	property WifiNetwork focusedWifi: null
+	property WifiNetwork connectingWifi: null
+	property bool connectingRequirePassword: false
+	property bool isConnecting: root.connectingWifi?.state === ConnectionState.Connecting
 
-            wns.sort((a, b) => (b.signalStrength - a.signalStrength));
-        }
+	function toggleWifiEnable(): void {
+		Networking.wifiEnabled = !Networking.wifiEnabled;
+	}
 
-        return wns;
-    }
+	function toggleWifiScanner(): void {
+		root.wifiDevice.scannerEnabled = !root.wifiDevice.scannerEnabled;
+	}
 
-    readonly property WifiNetwork connectedWifi: root.wifiNetworks.find(n => n.connected) || null
+	function getSecurityType(sec: WifiSecurityType): string {
+		return WifiSecurityType.toString(sec);
+	}
 
-    property WifiNetwork focusedWifi: null
-    property WifiNetwork connectingWifi: null
-    property bool connectingRequirePassword: false
-    property bool isConnecting: root.connectingWifi?.state === ConnectionState.Connecting
+	function forgetWifi(wifi: WifiNetwork): void {
+		wifi.forget();
+	}
 
-    Component.onCompleted: {
-        Networking.checkConnectivity();
-    }
+	function disconnect(wifi: WifiNetwork): void {
+		wifi.disconnect();
+	}
 
-    onConnectedWifiChanged: {
-        if (root.connectingWifi === root.connectedWifi) {
-            root.connectingWifi = null;
-            root.connectingRequirePassword = false;
-        }
-    }
+	function connectToWifi(wifi: WifiNetwork): void {
+		if (root.isConnecting)
+			return;
+		root.connectingWifi = wifi;
+		root.connectingWifi.connect();
+	}
 
-    function toggleWifiEnable(): void {
-        Networking.wifiEnabled = !Networking.wifiEnabled;
-    }
+	function connectWithPassword(wifi: WifiNetwork, password: string): void {
+		if (root.isConnecting)
+			return;
+		if (root.connectingRequirePassword) {
+			wifi.connectWithPsk(password);
+		}
+	}
 
-    function toggleWifiScanner(): void {
-        root.wifiDevice.scannerEnabled = !root.wifiDevice.scannerEnabled;
-    }
+	function cancelConnection(): void {
+		try {
+			root.connectingWifi.disconnect();
+		} catch (err) {
+			console.warn(err);
+		}
+		root.connectingWifi = null;
+		root.connectingRequirePassword = false;
+	}
 
-    function getSecurityType(sec: WifiSecurityType): string {
-        return WifiSecurityType.toString(sec);
-    }
+	function getState(wifi: WifiNetwork): string {
+		if (wifi?.state) {
+			return ConnectionState.toString(wifi.state);
+		} else
+			return "Unknown";
+	}
 
-    function forgetWifi(wifi: WifiNetwork): void {
-        wifi.forget();
-    }
+	Component.onCompleted: {
+		Networking.checkConnectivity();
+	}
+	onConnectedWifiChanged: {
+		if (root.connectingWifi === root.connectedWifi) {
+			root.connectingWifi = null;
+			root.connectingRequirePassword = false;
+		}
+	}
 
-    function disconnect(wifi: WifiNetwork): void {
-        wifi.disconnect();
-    }
+	Connections {
+		function onConnectionFailed(reason: string): void {
+			console.log(ConnectionFailReason.toString(reason));
+			if (ConnectionFailReason.toString(reason) === ConnectionFailReason.toString(ConnectionFailReason.NoSecrets)) {
+				root.connectingRequirePassword = true;
+			}
+		}
 
-    function connectToWifi(wifi: WifiNetwork): void {
-        if (root.isConnecting)
-            return;
-        root.connectingWifi = wifi;
-        root.connectingWifi.connect();
-    }
-
-    function connectWithPassword(wifi: WifiNetwork, password: string): void {
-        if (root.isConnecting)
-            return;
-        if (root.connectingRequirePassword) {
-            wifi.connectWithPsk(password);
-        }
-    }
-
-    function cancelConnection(): void {
-        try {
-            root.connectingWifi.disconnect();
-        } catch (err) {
-            console.warn(err);
-        }
-        root.connectingWifi = null;
-        root.connectingRequirePassword = false;
-    }
-
-    function getState(wifi: WifiNetwork): string {
-        if (wifi?.state) {
-            return ConnectionState.toString(wifi.state);
-        } else
-            return "Unknown";
-    }
-
-    Connections {
-        target: root.connectingWifi
-
-        function onConnectionFailed(reason: string): void {
-            console.log(ConnectionFailReason.toString(reason));
-            if (ConnectionFailReason.toString(reason) === ConnectionFailReason.toString(ConnectionFailReason.NoSecrets)) {
-                root.connectingRequirePassword = true;
-            }
-        }
-    }
+		target: root.connectingWifi
+	}
 }

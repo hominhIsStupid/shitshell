@@ -7,53 +7,55 @@ import "../components/"
 import "../Constants.js" as Const
 
 Button {
-    id: root
-    color: Const.Colors.bgStorm
-    hoverColor: Const.Colors.bgStormHover
-    margin: 2
-    content: RowLayout {
-        spacing: 1
+	id: root
 
-        StyledText {
-            text: {
-                const wifi = Network.connectedWifi;
+	color: Const.Colors.bgStorm
+	hoverColor: Const.Colors.bgStormHover
+	margin: 2
 
-                if (!Network.wifiEnabled) {
-                    return Const.Network.wifiOffIcon;
-                }
+	content: RowLayout {
+		spacing: 1
 
-                if (!wifi)
-                    return Const.Network.noInternetIcon;
+		StyledText {
+			text: {
+				const wifi = Network.connectedWifi;
 
-                const signalStrength = Number(wifi?.signalStrength);
+				if (!Network.wifiEnabled) {
+					return Const.Network.wifiOffIcon;
+				}
 
-                if (Number.isNaN(signalStrength) || !Number.isFinite(signalStrength) || signalStrength <= 0)
-                    return Const.Network.noInternetIcon;
+				if (!wifi)
+					return Const.Network.noInternetIcon;
 
-                return Const.getIconFromValue(signalStrength, Const.Network.iconList);
-            }
-        }
+				const signalStrength = Number(wifi?.signalStrength);
 
-        StyledText {
-            text: {
-                if (!Network.wifiEnabled)
-                    return "NaN ";
-                return `${Const.getPercent(Network.connectedWifi?.signalStrength || 0)}%`.padEnd(4, " ");
-            }
-        }
-    }
+				if (Number.isNaN(signalStrength) || !Number.isFinite(signalStrength) || signalStrength <= 0)
+					return Const.Network.noInternetIcon;
 
-    onLeftClicked: {
-        Network.toggleWifiEnable();
-    }
+				return Const.getIconFromValue(signalStrength, Const.Network.iconList);
+			}
+		}
 
-    LazyLoader {
-        id: menuNetwork
-        MenuNetwork {}
-    }
+		StyledText {
+			text: {
+				if (!Network.wifiEnabled)
+					return "NaN ";
+				return `${Const.getPercent(Network.connectedWifi?.signalStrength || 0)}%`.padEnd(4, " ");
+			}
+		}
+	}
 
-    onRightClicked: {
-        menuNetwork.active = true;
-        MenuState.toggleMenu(menuNetwork.item, Window.window, root);
-    }
+	onLeftClicked: {
+		Network.toggleWifiEnable();
+	}
+	onRightClicked: {
+		menuNetwork.active = true;
+		MenuState.toggleMenu(menuNetwork.item, Window.window, root);
+	}
+
+	LazyLoader {
+		id: menuNetwork
+
+		MenuNetwork {}
+	}
 }

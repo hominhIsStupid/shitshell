@@ -1,52 +1,53 @@
-import Quickshell
+import "../Constants.js" as Const
+import "../components/"
+import "../menus/"
+import "../singletons/"
 import QtQuick
 import QtQuick.Layouts
-import "../singletons/"
-import "../menus/"
-import "../components/"
-import "../Constants.js" as Const
+import Quickshell
 
 Button {
-    id: root
-    color: Const.Colors.bgStorm
-    hoverColor: Const.Colors.bgStormHover
-    margin: 2
-    content: RowLayout {
-        spacing: 1
+	id: root
 
-        StyledText {
-            text: {
-                if (!Audio.ready)
-                    return Const.Audio.offIcon;
+	color: Const.Colors.bgStorm
+	hoverColor: Const.Colors.bgStormHover
+	margin: 2
 
-                if (Audio.sinkAudioMuted)
-                    return Const.Audio.muteIcon;
+	content: RowLayout {
+		spacing: 1
 
-                return Const.getIconFromValue(Number(Audio.sinkAudioVolume), Const.Audio.iconList);
-            }
-        }
+		StyledText {
+			text: {
+				if (!Audio.ready)
+					return Const.Audio.offIcon;
 
-        StyledText {
-            text: `${Const.getPercent(Audio.sinkAudioVolume)}%`.padEnd(4, " ")
-        }
-    }
+				if (Audio.sinkAudioMuted)
+					return Const.Audio.muteIcon;
 
-    onWheel: wheel => {
-        const sign = wheel.angleDelta.y / Math.abs(wheel.angleDelta.y);
-        Audio.setVolume(Audio.sinkAudioVolume + Const.Audio.volumeIncreasePerScrool * sign);
-    }
+				return Const.getIconFromValue(Number(Audio.sinkAudioVolume), Const.Audio.iconList);
+			}
+		}
 
-    onLeftClicked: {
-        Audio.toggleMute();
-    }
+		StyledText {
+			text: `${Const.getPercent(Audio.sinkAudioVolume)}%`.padEnd(4, " ")
+		}
+	}
 
-    LazyLoader {
-        id: menuAudio
-        MenuAudio {}
-    }
+	onWheel: wheel => {
+		const sign = wheel.angleDelta.y / Math.abs(wheel.angleDelta.y);
+		Audio.setVolume(Audio.sinkAudioVolume + Const.Audio.volumeIncreasePerScrool * sign);
+	}
+	onLeftClicked: {
+		Audio.toggleMute();
+	}
+	onRightClicked: {
+		menuAudio.active = true;
+		MenuState.toggleMenu(menuAudio.item, Window.window, root);
+	}
 
-    onRightClicked: {
-        menuAudio.active = true;
-        MenuState.toggleMenu(menuAudio.item, Window.window, root);
-    }
+	LazyLoader {
+		id: menuAudio
+
+		MenuAudio {}
+	}
 }

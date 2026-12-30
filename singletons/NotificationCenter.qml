@@ -6,89 +6,90 @@ import QtQuick
 import "../types/"
 
 Singleton {
-    id: root
+	id: root
 
-    readonly property NotificationServer server: NotificationServer {}
-    property list<SavedNotify> savedNotify: []
+	readonly property NotificationServer server: NotificationServer {}
+	property list<SavedNotify> savedNotify: []
+	readonly property list<SavedNotify> shownNotify: root.savedNotify.filter(n => !n.dismissed)
+	readonly property list<SavedNotify> unreadNotify: root.savedNotify.filter(n => !n.read)
 
-    readonly property list<SavedNotify> shownNotify: root.savedNotify.filter(n => !n.dismissed)
-    readonly property list<SavedNotify> unreadNotify: root.savedNotify.filter(n => !n.read)
+	function dismissNotify(id: int): void {
+		const notify = root.savedNotify.find(n => n.notifyId == id);
+		if (!notify)
+			return;
+		notify.setDismissed(true);
+	}
 
-    Component {
-        id: savedNotifyComponent
-        SavedNotify {}
-    }
+	function readNotify(id: int): void {
+		const notify = root.savedNotify.find(n => n.notifyId == id);
+		if (!notify)
+			return;
+		notify.setRead(true);
+	}
 
-    Component {
-        id: timers
-        Timer {}
-    }
+	function removeNotify(id: int): void {
+		const target = root.savedNotify.findIndex(n => n.notifyId == id);
+		const newSaved = [...root.savedNotify];
+		newSaved.splice(target, 1);
+		root.savedNotify = newSaved;
+	}
 
-    function dismissNotify(id: int): void {
-        const notify = root.savedNotify.find(n => n.id == id);
-        if (!notify)
-            return;
-        notify.setDismissed(true);
-    }
+	function readAllNotify() {
+		for (const notify of root.savedNotify) {
+			if (!notify.read) {
+				notify.setRead(true);
+			}
+		}
+	}
 
-    function readNotify(id: int): void {
-        const notify = root.savedNotify.find(n => n.id == id);
-        if (!notify)
-            return;
-        notify.setRead(true);
-    }
+	function removeAllNotify() {
+		root.savedNotify = [];
+	}
 
-    function removeNotify(id: int): void {
-        const target = root.savedNotify.findIndex(n => n.id == id);
-        const newSaved = [...root.savedNotify];
-        newSaved.splice(target, 1);
-        root.savedNotify = newSaved;
-    }
+	Component {
+		id: savedNotifyComponent
 
-    function readAllNotify() {
-        for (const notify of root.savedNotify) {
-            if (!notify.read) {
-                notify.setRead(true);
-            }
-        }
-    }
+		SavedNotify {}
+	}
 
-    function removeAllNotify() {
-        root.savedNotify = []
-    }
+	Component {
+		id: timers
 
-    Connections {
-        target: root.server
+		Timer {}
+	}
 
-        function onNotification(notify: Notification) {
-            const newNotify = savedNotifyComponent.createObject(root, {
-                id: notify.id,
-                body: notify.body,
-                summary: notify.summary,
-                appName: notify.appName,
-                dismissed: false,
-                read: false
-            });
+	Connections {
+		function onNotification(notify: Notification) {
+			const newNotify = savedNotifyComponent.createObject(root, {
+				notifyId: notify.id,
+				body: notify.body,
+				summary: notify.summary,
+				appName: notify.appName,
+				dismissed: false,
+				read: false
+			});
 
-            notify.dismiss()
+			notify.dismiss();
 
-            if (!newNotify) {
-                console.warn(`Failed to create notification`);
-                return;
-            }
+			if (!newNotify) {
+				console.warn(`Failed to create notification`);
+				return;
+			}
 
-            root.savedNotify = [...root.savedNotify, newNotify];
+			root.savedNotify = [...root.savedNotify, newNotify];
 
-            const timer = timers.createObject(root, {
-                interval: 5000,
-                repeat: false,
-                running: true
-            });
+			const timer = timers.createObject(root, {
+				interval: 5000,
+				repeat: false,
+				running: true
+			});
 
-            timer.triggered.connect(() => {
-                root.dismissNotify(newNotify.id);
-                timer.destroy();
-            });
-        }
-    }
+			timer.triggered.connect(() => {
+				root.dismissNotify(newNotify.notifyId);
+				timer.destroy();
+			});
+		}
+
+		target: root.server
+	}
 }

@@ -1,9 +1,9 @@
-import QtQuick
-import "../singletons/"
 import "../components"
+import "../singletons/"
+import QtQuick
 
 RoundedWidget {
-    child: StyledText {
-        text: Time.time
-    }
+	child: StyledText {
+		text: Time.time
+	}
 }

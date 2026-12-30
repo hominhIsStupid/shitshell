@@ -1,23 +1,24 @@
+import QtQuick
 //@ pragma UseQApplication
 import Quickshell
-import QtQuick
 import "main/"
 
 ShellRoot {
-    Variants {
-        model: Quickshell.screens
+	Variants {
+		model: Quickshell.screens
 
-        delegate: Item {
-            id: d
-            required property var modelData
+		delegate: Item {
+			id: d
 
-            Bar {
-                screen: d.modelData
-            }
+			required property var modelData
 
-            NotifyBar {
-                screen: d.modelData
-            }
-        }
-    }
+			Bar {
+				screen: d.modelData
+			}
+
+			NotifyBar {
+				screen: d.modelData
+			}
+		}
+	}
 }

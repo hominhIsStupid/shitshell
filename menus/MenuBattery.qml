@@ -1,73 +1,74 @@
+import "../Constants.js" as Const
+import "../components/"
+import "../singletons/"
 import QtQuick
 import QtQuick.Layouts
-import "../singletons/"
-import "../components/"
-import "../Constants.js" as Const
 
 Item {
-    implicitHeight: childrenRect.height
-    implicitWidth: childrenRect.width
+	implicitHeight: childrenRect.height
+	implicitWidth: childrenRect.width
 
-    ColumnLayout {
-        spacing: 2
+	ColumnLayout {
+		spacing: 2
 
-        StyledText {
-            text: `Current State: ${Battery.state}`
-        }
+		StyledText {
+			text: `Current State: ${Battery.state}`
+		}
 
-        StyledText {
-            text: {
-                let formatted = `Change Rate: ${Const.getPercent(Battery.changeRate)}W `;
-                if (Battery.state === "Charging") {
-                    formatted += `(${Const.formatTime(Battery.timeToFull)})`;
-                } else if (Battery.state === "Discharging") {
-                    formatted += `(${Const.formatTime(Battery.timeToEmpty)})`;
-                }
-                return formatted;
-            }
-            visible: ["Charging", "Discharging"].includes(Battery.state)
-        }
+		StyledText {
+			text: {
+				let formatted = `Change Rate: ${Const.getPercent(Battery.changeRate)}W `;
+				if (Battery.state === "Charging")
+					formatted += `(${Const.formatTime(Battery.timeToFull)})`;
+				else if (Battery.state === "Discharging")
+					formatted += `(${Const.formatTime(Battery.timeToEmpty)})`;
+				return formatted;
+			}
+			visible: ["Charging", "Discharging"].includes(Battery.state)
+		}
 
-        StyledText {
-            visible: Battery.healthSupported
-            text: `Health: ${Number(Battery.healthPercentage).toFixed(3)}%`
-        }
+		StyledText {
+			visible: Battery.healthSupported
+			text: `Health: ${Number(Battery.healthPercentage).toFixed(3)}%`
+		}
 
-        StyledText {
-            visible: Battery.degradationReason !== "Invalid"
-            text: `Degradation Reason: ${Battery.degradationReason}`
-        }
+		StyledText {
+			visible: Battery.degradationReason !== "Invalid"
+			text: `Degradation Reason: ${Battery.degradationReason}`
+		}
 
-        RowLayout {
-            StyledText {
-                text: "Power Profile:"
-            }
+		RowLayout {
+			StyledText {
+				text: "Power Profile:"
+			}
 
-            Button {
-                text: Battery.currentProfile
-                margin: 5
-                verticalMargin: 2
-                onLeftClicked: {
-                    Battery.cycleProfiles();
-                }
-            }
-        }
+			Button {
+				text: Battery.currentProfile
+				margin: 5
+				verticalMargin: 2
 
-        RowLayout {
-            visible: Battery.isInhibitorAvailable
+				onLeftClicked: {
+					Battery.cycleProfiles();
+				}
+			}
+		}
 
-            StyledText {
-                text: "Idle Inhibitor:"
-            }
+		RowLayout {
+			visible: Battery.isInhibitorAvailable
 
-            Button {
-                text: Battery.isInhibitorRunning ? "On" : "Off"
-                margin: 5
-                verticalMargin: 2
-                onLeftClicked: {
-                    Battery.toggleInhibitor();
-                }
-            }
-        }
-    }
+			StyledText {
+				text: "Idle Inhibitor:"
+			}
+
+			Button {
+				text: Battery.isInhibitorRunning ? "On" : "Off"
+				margin: 5
+				verticalMargin: 2
+
+				onLeftClicked: {
+					Battery.toggleInhibitor();
+				}
+			}
+		}
+	}
 }

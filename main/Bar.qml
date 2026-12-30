@@ -1,58 +1,59 @@
-import Quickshell
-import Quickshell.Widgets
+import "../Constants.js" as Const
+import "../components/"
+import "../singletons/"
+import "../widgets/"
 import QtQuick
 import QtQuick.Layouts
-import "../components/"
-import "../widgets/"
-import "../singletons/"
-import "../Constants.js" as Const
+import Quickshell
+import Quickshell.Widgets
 
 PanelWindow {
-    id: root
+	id: root
 
-    anchors {
-        top: true
-        left: true
-        right: true
-    }
+	color: "transparent"
+	implicitHeight: Math.max(middle.height, Math.max(rightSide.height, leftSide.height)) + 2
 
-    color: "transparent"
+	anchors {
+		top: true
+		left: true
+		right: true
+	}
 
-    implicitHeight: Math.max(middle.height, Math.max(rightSide.height, leftSide.height)) + 2
+	RowLayout {
+		id: middle
 
-    RowLayout {
-        id: middle
+		x: root.width / 2 - middle.width / 2
+		y: root.height / 2 - middle.height / 2
 
-        x: root.width / 2 - middle.width / 2
-        y: root.height / 2 - middle.height / 2
+		Clock {}
+	}
 
-        Clock {}
-    }
+	RowLayout {
+		id: leftSide
 
-    RowLayout {
-        id: leftSide
+		x: root.width / 2 - middle.width / 2 - leftSide.width - Const.Bar.gap
+		y: root.height / 2 - leftSide.height / 2
 
-        x: root.width / 2 - middle.width / 2 - leftSide.width - Const.Bar.gap
-        y: root.height / 2 - leftSide.height / 2
+		Workspace {}
 
-        Workspace {}
-        TrayWidget {
-            panel: root
-        }
-    }
+		TrayWidget {
+			panel: root
+		}
+	}
 
-    RowLayout {
-        id: rightSide
+	RowLayout {
+		id: rightSide
 
-        x: root.width / 2 + middle.width / 2 + Const.Bar.gap
-        y: root.height / 2 - rightSide.height / 2
+		x: root.width / 2 + middle.width / 2 + Const.Bar.gap
+		y: root.height / 2 - rightSide.height / 2
 
-        System {}
-        NotificationWidget {}
-    }
+		System {}
 
-    Menu {
-        panel: root
-        content: MenuState.menuContent
-    }
+		NotificationWidget {}
+	}
+
+	Menu {
+		panel: root
+		content: MenuState.menuContent
+	}
 }

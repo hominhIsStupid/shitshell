@@ -8,73 +8,76 @@ import "../types/"
 import "../Constants.js" as Const
 
 LazyLoader {
-    id: root
+	id: root
 
-    required property PanelWindow panel
-    readonly property list<SavedNotify> notify: NotificationCenter.shownNotify
+	required property PanelWindow panel
+	readonly property list<SavedNotify> notify: NotificationCenter.shownNotify
 
-    active: NotificationCenter.shownNotify
+	active: NotificationCenter.shownNotify
 
-    PopupWindow {
-        anchor.window: root.panel
-        anchor.rect.x: root.panel.width
-        anchor.rect.y: root.panel.height
-        color: "transparent"
-        visible: root.notify
-        implicitWidth: cl1.width || 1
-        implicitHeight: cl1.height || 1
+	PopupWindow {
+		anchor.window: root.panel
+		anchor.rect.x: root.panel.width
+		anchor.rect.y: root.panel.height
+		color: "transparent"
+		visible: root.notify
+		implicitWidth: cl1.width || 1
+		implicitHeight: cl1.height || 1
 
-        ColumnLayout {
-            id: cl1
+		ColumnLayout {
+			id: cl1
 
-            Repeater {
-                model: root.notify
+			Repeater {
+				model: root.notify
 
-                delegate: RoundedWidget {
-                    id: dlg
-                    required property SavedNotify modelData
+				delegate: RoundedWidget {
+					id: dlg
 
-                    margin: 5
-                    verticalMargin: 5
-                    border.width: 2
-                    border.color: Const.Colors.bg
+					required property SavedNotify modelData
 
-                    child: ColumnLayout {
-                        id: notifyMain
+					margin: 5
+					verticalMargin: 5
+					border.width: 2
+					border.color: Const.Colors.bg
 
-                        width: 200
+					child: ColumnLayout {
+						id: notifyMain
 
-                        RowLayout {
-                            StyledText {
-                                id: appName
-                                text: dlg.modelData.appName
-                                font.bold: true
-                            }
+						width: 200
 
-                            Button {
-                                id: del
-                                x: notifyMain.width - del.width
-                                margin: 5
-                                verticalMargin: 2
-                                text: Const.Notification.dismissPopupIcon
+						RowLayout {
+							StyledText {
+								id: appName
 
-                                onLeftClicked: {
-                                    NotificationCenter.dismissNotify(dlg.modelData.id);
-                                    NotificationCenter.readNotify(dlg.modelData.id);
-                                }
-                            }
-                        }
+								text: dlg.modelData.appName
+								font.bold: true
+							}
 
-                        StyledText {
-                            text: dlg.modelData.summary
-                        }
+							Button {
+								id: del
 
-                        StyledText {
-                            text: dlg.modelData.body
-                        }
-                    }
-                }
-            }
-        }
-    }
+								x: notifyMain.width - del.width
+								margin: 5
+								verticalMargin: 2
+								text: Const.Notification.dismissPopupIcon
+
+								onLeftClicked: {
+									NotificationCenter.dismissNotify(dlg.modelData.notifyId);
+									NotificationCenter.readNotify(dlg.modelData.notifyId);
+								}
+							}
+						}
+
+						StyledText {
+							text: dlg.modelData.summary
+						}
+
+						StyledText {
+							text: dlg.modelData.body
+						}
+					}
+				}
+			}
+		}
+	}
 }
