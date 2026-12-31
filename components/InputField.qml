@@ -1,40 +1,74 @@
 import "../Constants.js" as Const
 import QtQuick
-import QtQuick.Controls
 
 Item {
 	id: root
 
-	property alias placeholderText: tf.placeholderText
+	property string placeholderText: "Placeholder"
 	property bool isPassword: false
-	property alias text: tf.text
+	property bool shownPlaceholder: ti.text === ""
+	property bool blockInteract: false
+	property bool clearOnAccept: false
 
-	signal accepted(string content)
+	signal accepted(string text)
 
-	implicitHeight: childrenRect.height
-	implicitWidth: childrenRect.width
+	implicitHeight: rw.implicitHeight
+	implicitWidth: rw.implicitWidth
 
-	TextField {
-		id: tf
+	RoundedWidget {
+		id: rw
 
-		color: Const.InputField.textColor
-		font.pointSize: Const.Font.size
-		font.family: Const.Font.family
-		placeholderText: "Placeholder"
-		placeholderTextColor: Const.InputField.placeholderColor
-		echoMode: root.isPassword ? TextInput.Password : TextInput.Normal
-		passwordCharacter: "*"
+		border.color: Const.InputField.borderColor
+		border.width: Const.InputField.borderWidth
+		radius: Const.InputField.radius
+		color: Const.InputField.bg
+		anchors.fill: parent
 
-		background: Rectangle {
-			radius: Const.InputField.radius
-			color: Const.InputField.bg
-			border.color: Const.InputField.borderColor
-			border.width: Const.InputField.borderWidth
-			implicitWidth: root.implicitWidth
+		child: Item {
+			implicitHeight: Math.max(ti.implicitHeight, placeholder.implicitHeight)
+			implicitWidth: Math.max(ti.implicitWidth, placeholder.implicitWidth)
+
+			StyledText {
+				id: placeholder
+
+				color: Const.InputField.placeholderColor
+				text: root.placeholderText
+				visible: root.shownPlaceholder
+				z: -1
+			}
+
+			TextInput {
+				id: ti
+
+				anchors.fill: parent
+				readOnly: root.blockInteract
+				color: root.shownPlaceholder ? Const.InputField.placeholderColor : Const.InputField.textColor
+				font.pointSize: Const.Font.size
+				font.family: Const.Font.family
+				echoMode: root.isPassword ? TextInput.Password : TextInput.Normal
+				passwordCharacter: "*"
+				z: 10
+
+				onAccepted: {
+					root.accepted(ti.text);
+					if (root.clearOnAccept)
+						ti.clear();
+				}
+			}
 		}
+	}
 
-		onAccepted: {
-			root.accepted(tf.text);
+	MouseArea {
+		anchors.fill: parent
+		cursorShape: root.blockInteract ? Qt.ArrowCursor : Qt.IBeamCursor
+		acceptedButtons: Qt.LeftButton
+		z: -1
+
+		onClicked: {
+			console.log("Clicked");
+			if (root.shownPlaceholder) {
+				root.shownPlaceholder = false;
+			}
 		}
 	}
 }

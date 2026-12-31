@@ -47,6 +47,8 @@ const InputField = {
   radius: 5,
   borderWidth: 2,
   borderColor: Colors.bg,
+  passwordShowIcon: "󰛐",
+  passwordHideIcon: "󰛑"
 };
 
 const Bar = {

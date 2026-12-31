@@ -133,17 +133,27 @@ Item {
 				}
 			}
 
-			InputField {
-				id: password
+			RowLayout {
+				InputField {
+					id: password
 
-				visible: Network.connectingRequirePassword
-				implicitWidth: root.implicitWidth
-				isPassword: true
-				placeholderText: "Password"
+					Layout.fillWidth: true
+					visible: Network.connectingRequirePassword
+					isPassword: true
+					placeholderText: "Password"
 
-				onAccepted: content => {
-					cl.connectAttempted = true;
-					Network.connectWithPassword(Network.connectingWifi, content);
+					onAccepted: content => {
+						cl.connectAttempted = true;
+						Network.connectWithPassword(Network.connectingWifi, content);
+					}
+				}
+
+				Button {
+					text: password.isPassword ? Const.InputField.passwordHideIcon : Const.InputField.passwordShowIcon
+
+					onLeftClicked: {
+						password.isPassword = !password.isPassword;
+					}
 				}
 			}
 
