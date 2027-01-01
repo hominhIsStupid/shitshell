@@ -15,10 +15,6 @@ ShellRoot {
 			Bar {
 				screen: d.modelData
 			}
-
-			NotifyBar {
-				screen: d.modelData
-			}
 		}
 	}
 }

@@ -56,4 +56,8 @@ PanelWindow {
 		panel: root
 		content: MenuState.menuContent
 	}
+
+	NotifyPopup {
+		panel: root
+	}
 }
