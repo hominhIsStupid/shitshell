@@ -23,7 +23,7 @@ Button {
 
 				return Const.getIconFromValue(Battery.percentage, Const.Battery.iconList);
 			}
-			color: Battery.isCharging ? Const.Colors.green : Const.Colors.fg
+			color: Battery.state === "Charging" ? Const.Colors.green : Const.Colors.fg
 		}
 
 		StyledText {
