@@ -1,5 +1,4 @@
 import QtQuick
-//@ pragma UseQApplication
 import Quickshell
 import "main/"
 

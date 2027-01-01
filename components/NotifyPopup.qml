@@ -27,6 +27,8 @@ LazyLoader {
 		ColumnLayout {
 			id: cl1
 
+			width: 300
+
 			Repeater {
 				model: root.notify
 
@@ -44,13 +46,11 @@ LazyLoader {
 					child: ColumnLayout {
 						id: notifyMain
 
-						width: 200
-
 						RowLayout {
 							StyledText {
 								id: appName
 
-								text: dlg.modelData.appName
+								text: `${dlg.modelData?.appName}`
 								font.bold: true
 							}
 
@@ -70,11 +70,11 @@ LazyLoader {
 						}
 
 						StyledText {
-							text: dlg.modelData.summary
+							text: `${dlg.modelData?.summary}`
 						}
 
 						StyledText {
-							text: dlg.modelData.body
+							text: `${dlg.modelData?.body}`
 						}
 					}
 				}

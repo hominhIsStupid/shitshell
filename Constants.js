@@ -174,6 +174,7 @@ const System = {
 };
 
 const Notification = {
+  maxNotifyCount: 50,
   widgetIcon: "󰂚",
   badgeIcon: "󱅫",
   dismissPopupIcon: "󰩺",

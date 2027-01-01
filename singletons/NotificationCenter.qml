@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Services.Notifications
 import QtQuick
 import "../types/"
+import "../Constants.js" as Const
 
 Singleton {
 	id: root
@@ -29,9 +30,14 @@ Singleton {
 	}
 
 	function removeNotify(id: int): void {
-		const target = root.savedNotify.findIndex(n => n.notifyId == id);
-		const newSaved = [...root.savedNotify];
-		newSaved.splice(target, 1);
+		const newSaved = [];
+		for (const notify of root.savedNotify) {
+			if (notify.notifyId == id) {
+				notify.destroy();
+			} else {
+				newSaved.push(notify);
+			}
+		}
 		root.savedNotify = newSaved;
 	}
 
@@ -44,11 +50,23 @@ Singleton {
 	}
 
 	function removeAllNotify() {
+		for (const notify of root.savedNotify) {
+			notify.destroy();
+		}
 		root.savedNotify = [];
 	}
 
 	function toggleNoPopup() {
 		root.noPopup = !root.noPopup;
+	}
+
+	onSavedNotifyChanged: {
+		if (root.savedNotify.length > Const.Notification.maxNotifyCount) {
+			for (let i = 0; i < root.savedNotify.length - Const.Notification.maxNotifyCount; i++) {
+				root.savedNotify[0].destroy();
+				root.savedNotify.splice(0, 1);
+			}
+		}
 	}
 
 	Component {
