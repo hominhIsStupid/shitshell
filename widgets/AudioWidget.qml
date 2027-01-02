@@ -1,6 +1,5 @@
 import "../Constants.js" as Const
 import "../components/"
-import "../menus/"
 import "../singletons/"
 import QtQuick
 import QtQuick.Layouts
@@ -41,13 +40,6 @@ Button {
 		Audio.toggleMute();
 	}
 	onRightClicked: {
-		menuAudio.active = true;
-		MenuState.toggleMenu(menuAudio.item, Window.window, root);
-	}
-
-	LazyLoader {
-		id: menuAudio
-
-		MenuAudio {}
+		MenuState.createMenuContent("../menus/MenuAudio.qml", root, Window.window);
 	}
 }

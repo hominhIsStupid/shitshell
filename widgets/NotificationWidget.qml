@@ -2,7 +2,6 @@ import Quickshell
 import QtQuick
 import "../components/"
 import "../singletons/"
-import "../menus/"
 import "../Constants.js" as Const
 
 Button {
@@ -18,14 +17,7 @@ Button {
 	}
 
 	onLeftClicked: {
-		menuNotification.active = true;
 		NotificationCenter.readAllNotify();
-		MenuState.toggleMenu(menuNotification.item, Window.window, root);
-	}
-
-	LazyLoader {
-		id: menuNotification
-
-		MenuNotification {}
+		MenuState.createMenuContent("../menus/MenuNotification.qml", root, Window.window);
 	}
 }

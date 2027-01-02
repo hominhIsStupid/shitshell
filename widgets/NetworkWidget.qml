@@ -2,7 +2,6 @@ import Quickshell
 import QtQuick
 import QtQuick.Layouts
 import "../singletons/"
-import "../menus/"
 import "../components/"
 import "../Constants.js" as Const
 
@@ -49,13 +48,6 @@ Button {
 		Network.toggleWifiEnable();
 	}
 	onRightClicked: {
-		menuNetwork.active = true;
-		MenuState.toggleMenu(menuNetwork.item, Window.window, root);
-	}
-
-	LazyLoader {
-		id: menuNetwork
-
-		MenuNetwork {}
+		MenuState.createMenuContent("../menus/MenuNetwork.qml", root, Window.window);
 	}
 }

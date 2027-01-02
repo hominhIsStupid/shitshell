@@ -7,26 +7,37 @@ Singleton {
 	id: root
 
 	default property Item menuContent: null
-	property QtObject menuOwnerWindow: null
+	property var menuOwnerWindow: null
 	property Item caller: null
 	property bool isFocused: false
 
-	function toggleMenu(menu: Item, ownerWindow, caller: Item): void {
-		if (root.menuContent == menu) {
-			root.menuContent = null;
-			root.menuOwnerWindow = null;
-			root.caller = null;
-		} else {
-			root.menuContent = menu;
-			root.menuOwnerWindow = ownerWindow;
-			root.caller = caller;
-		}
-	}
-
 	function cleared() {
+		try {
+			root.menuContent.destroy();
+		} catch (error) {
+			console.warn(error);
+		}
+
 		root.menuContent = null;
 		root.menuOwnerWindow = null;
 		root.caller = null;
 		root.isFocused = false;
+	}
+
+	function createMenuContent(url: string, caller: Item, ownerWindow: var): void {
+		if (!url || !caller || !ownerWindow) {
+			return console.log(`url: ${!!url} | caller: ${!!caller} | ownerWindow: ${!!ownerWindow}`);
+		}
+		const component = Qt.createComponent(url);
+		if (component.status === Component.Ready) {
+			if (!component)
+				return console.log("No components");
+			const obj = component.createObject(caller);
+			root.menuContent = obj;
+			root.menuOwnerWindow = ownerWindow;
+			root.caller = caller;
+		} else if (component.status === Component.Error) {
+			return console.log(`Failed to create component ${url}`);
+		}
 	}
 }

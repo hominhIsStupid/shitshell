@@ -1,6 +1,5 @@
 import "../Constants.js" as Const
 import "../components/"
-import "../menus/"
 import "../singletons/"
 import QtQuick
 import QtQuick.Layouts
@@ -32,13 +31,6 @@ Button {
 	}
 
 	onLeftClicked: {
-		menuBattery.active = true;
-		MenuState.toggleMenu(menuBattery.item, Window.window, root);
-	}
-
-	LazyLoader {
-		id: menuBattery
-
-		MenuBattery {}
+		MenuState.createMenuContent("../menus/MenuBattery.qml", root, Window.window);
 	}
 }

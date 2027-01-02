@@ -1,6 +1,5 @@
 import "../Constants.js" as Const
 import "../components/"
-import "../menus/"
 import "../singletons/"
 import QtQuick
 import QtQuick.Layouts
@@ -33,16 +32,8 @@ RoundedWidget {
 				}
 
 				onLeftClicked: {
-					// rpt.modelData.display(root.panel, root.panel.width / 2, root.panel.height);
 					Tray.currentTrayMenu = rpt.modelData.menu;
-					menuTray.active = true;
-					MenuState.toggleMenu(menuTray.item, Window.window, rpt);
-				}
-
-				LazyLoader {
-					id: menuTray
-
-					MenuTray {}
+					MenuState.createMenuContent("../menus/MenuTray.qml", rpt, Window.window);
 				}
 			}
 		}

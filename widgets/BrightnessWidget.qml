@@ -1,6 +1,5 @@
 import "../Constants.js" as Const
 import "../components/"
-import "../menus/"
 import "../singletons/"
 import QtQuick
 import QtQuick.Layouts
@@ -33,13 +32,6 @@ Button {
 		Brightness.setBrightness(`5%` + sign);
 	}
 	onLeftClicked: {
-		menuBrightness.active = true;
-		MenuState.toggleMenu(menuBrightness.item, Window.window, root);
-	}
-
-	LazyLoader {
-		id: menuBrightness
-
-		MenuBrightness {}
+		MenuState.createMenuContent("../menus/MenuBrightness.qml", root, Window.window);
 	}
 }
